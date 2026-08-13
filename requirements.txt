@@ -1,0 +1,9 @@
+openai>=1.40.0
+duckdb>=1.0.0
+pandas>=2.0.0
+numpy>=1.26.0
+python-dotenv>=1.0.0
+
+# 仅换域验证数据集需要（data/prepare_flights.py / data/prepare_weather.py）
+nycflights13>=0.0.3
+meteostat>=1.6.0

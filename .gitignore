@@ -1,0 +1,31 @@
+# --- 密钥：绝对不能进仓库 ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# --- 数据：体积大，且都能用 data/prepare_*.py 重新生成 ---
+*.duckdb
+*.duckdb.wal
+data/*.csv
+data/raw/
+
+# prepare 脚本本身必须保留
+!data/prepare_*.py
+
+# --- 编辑器 / 系统 ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
