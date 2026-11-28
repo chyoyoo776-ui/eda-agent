@@ -1,8 +1,13 @@
 [English](README.md) | **简体中文**
 
-# EDA Agent：判断数据库能否回答一个问题
+# EDA Agent：探索陌生数据库的分析助手
 
-帮助分析师先确认数据能否支持一个具体分析目标：**能回答时交付带 SQL 证据的结果；不能回答时说明数据缺口，给出一项可行下一步，然后结束。**
+帮助分析师快速摸清一个陌生数据库，判断有哪些值得分析的问题。
+
+- **自由探索（`python main.py`）。** Agent 查看表结构和数据，提出值得跟进的发现，并留下查询和结果。
+- **目标导向（`python main.py --goal ...`）。** Agent 先判断数据能否回答指定问题。能回答时输出带 SQL 证据的结果；不能回答时说明缺少什么数据，建议一个可行方向后结束。
+
+[产品设计说明（英文）](docs/PRODUCT.md) · [评测报告（英文）](EVALUATION.md) · [旧版设计与使用说明](evaluation/history/full-report-2026-11-28/README.md)
 
 ## 已验收示例
 
@@ -27,16 +32,24 @@
 
 ## 安装与运行
 
-需要可用的 Python 解释器。沿用现有依赖：
+在项目根目录用 Python 3.12 和 PowerShell 操作。先跑航班示例，准备脚本会用已安装的 `nycflights13` 包生成本地 DuckDB。
 
 ```powershell
 python -m pip install -r requirements.txt
-copy .env.example .env
-# 只在被Git忽略的.env中填写DEEPSEEK_API_KEY；不要写入模板
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
 
+在本机的 `.env` 中填写 `DEEPSEEK_API_KEY` 后，再运行 Agent。
+
+```powershell
+if (-not (Test-Path data/flights.duckdb)) { python data/prepare_flights.py }
 $env:EDA_DB_PATH = (Resolve-Path data/flights.duckdb).Path
 python main.py --goal "按航司比较到达延误"
+```
 
+运行气象用例前，先用[气象数据准备脚本](data/prepare_weather.py)生成 `data/weather.duckdb`，或者使用已有的气象库。
+
+```powershell
 $env:EDA_DB_PATH = (Resolve-Path data/weather.duckdb).Path
 python main.py --goal "分析用户复购率"
 python main.py --goal "检查各站点降雨数据的观测覆盖率"

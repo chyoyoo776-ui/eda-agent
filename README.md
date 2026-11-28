@@ -2,11 +2,14 @@
 
 # EDA Agent
 
-Help analysts decide whether a database can answer a specific question. Supported goals return query-backed results; unsupported goals explain the missing data, suggest one feasible next step, and stop.
+EDA Agent helps data analysts get oriented in an unfamiliar database and decide what to investigate next.
+
+- **Free exploration (`python main.py`).** The agent inspects tables and looks for candidate findings and follow-up questions. Its trace records the queries and results behind the suggestions.
+- **Goal-directed analysis (`python main.py --goal ...`).** The agent checks whether the database can answer a specific question. Supported goals return results with SQL evidence. Unsupported goals explain what data is missing, suggest one feasible next step, and stop.
 
 **All 3 predefined goal-directed acceptance cases passed retesting.** Each case ran once per version: baseline 0/3, retest 3/3. This is preliminary, bounded feature acceptance—not validation of unrestricted exploratory reports.
 
-[Evaluation](EVALUATION.md) · [Predeclared cases](evaluation/goal_acceptance/cases.json) · [SQL checks](evaluation/goal_acceptance/reference.json) · [Detailed verdicts](evaluation/goal_acceptance/REPORT.md)
+[Product design](docs/PRODUCT.md) · [Evaluation](EVALUATION.md) · [Predeclared cases](evaluation/goal_acceptance/cases.json) · [SQL checks](evaluation/goal_acceptance/reference.json) · [Detailed verdicts](evaluation/goal_acceptance/REPORT.md)
 
 ## Verified examples
 
@@ -38,16 +41,24 @@ The third case uses the same weather database to report rainfall observation cov
 
 ## Run locally
 
-Tested with Python 3.12. Published acceptance reuses local DuckDB files; credentials and raw data are not bundled.
+Use Python 3.12 and PowerShell from the repository root. Start with the flight demo, which builds a local DuckDB file from the installed `nycflights13` package.
 
 ```powershell
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-# Fill DEEPSEEK_API_KEY in ignored .env, never in .env.example.
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
 
+Set `DEEPSEEK_API_KEY` in your local `.env` before calling the model.
+
+```powershell
+if (-not (Test-Path data/flights.duckdb)) { python data/prepare_flights.py }
 $env:EDA_DB_PATH = (Resolve-Path data/flights.duckdb).Path
 python main.py --goal "按航司比较到达延误"
+```
 
+For the weather demo, prepare `data/weather.duckdb` using the [data preparation script](data/prepare_weather.py), or use an existing copy.
+
+```powershell
 $env:EDA_DB_PATH = (Resolve-Path data/weather.duckdb).Path
 python main.py --goal "分析用户复购率"
 ```
@@ -58,7 +69,7 @@ Defaults: `deepseek-v4-flash`, temperature 0.1, maximum 15 rounds. Data preparat
 
 The model inspects schemas and selects SQL. A structured completion step references successful, untruncated query results; [goal.py](goal.py) renders returned values directly, with SQL, step anchors and JSON locations. The model still chooses SQL semantics, units, feasibility and unexecuted next-step suggestions: faithful rendering does not establish general correctness.
 
-No goal (`python main.py`) retains the original free-exploration entry. Its broader [historical evaluation](evaluation/history/full-report-2026-11-28/EVALUATION.md) is preserved separately from this acceptance.
+Use `python main.py` with a prepared database to try free exploration. See the [original design and usage notes (Chinese)](evaluation/history/full-report-2026-11-28/README.md) and the separate [historical evaluation](evaluation/history/full-report-2026-11-28/EVALUATION.md).
 
 Offline checks, without new model calls:
 
