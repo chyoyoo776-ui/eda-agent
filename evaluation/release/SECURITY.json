@@ -1,0 +1,11 @@
+{
+  "staged_files_scanned": 204,
+  "findings": [],
+  "reachable_commits_scanned": 2,
+  "history_blobs_scanned": 26,
+  "patterns": "configured secret exact matches, API/PAT/AWS/private-key/credential-URL/bearer patterns; values never logged",
+  "env_template": "placeholder only; .env ignored",
+  "raw_run_format": "immutable run snapshots preserved by .gitattributes",
+  "source_snapshot_sha256_checks": 30,
+  "staged_archive_line_endings": "Recorded source and trace bytes preserved; index renormalized under immutable-run attributes."
+}

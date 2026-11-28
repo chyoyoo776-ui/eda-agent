@@ -1,0 +1,1758 @@
+{
+  "meta": {
+    "model": "deepseek-v4-flash",
+    "temperature": 0.1,
+    "max_rounds": 15,
+    "stop_reason": "模型主动结束探索",
+    "rounds_used": 8,
+    "user_goal": "分析用户复购率"
+  },
+  "started_at": "2026-11-28T19:48:04.590272",
+  "steps": [
+    {
+      "round": 1,
+      "thinking": "我会先识别数据库结构，然后判断“用户复购率”这个目标能否被支持。",
+      "tool_name": "list_tables",
+      "tool_args": {},
+      "tool_result": {
+        "tables": [
+          "daily",
+          "monthly",
+          "stations"
+        ],
+        "row_counts": {
+          "daily": 8516,
+          "monthly": 211,
+          "stations": 12
+        }
+      }
+    },
+    {
+      "round": 2,
+      "thinking": "表名是 daily / monthly / stations，看起来不像电商或用户数据。我需要先确认字段结构，才能判断目标是否可行。",
+      "tool_name": "describe_table",
+      "tool_args": {
+        "table": "daily"
+      },
+      "tool_result": {
+        "table": "daily",
+        "row_count": 8516,
+        "fields": [
+          {
+            "name": "station",
+            "type": "VARCHAR",
+            "missing_rate": 0.0,
+            "distinct_count": 12,
+            "min": "10384",
+            "max": "KJRB0",
+            "sample_values": [
+              "KJRB0",
+              "KHHR0",
+              "EGLC0"
+            ]
+          },
+          {
+            "name": "time",
+            "type": "TIMESTAMP_NS",
+            "missing_rate": 0.0,
+            "distinct_count": 730,
+            "min": "2017-01-01 00:00:00",
+            "max": "2018-12-31 00:00:00",
+            "sample_values": [
+              "2017-01-01 00:00:00",
+              "2017-01-02 00:00:00",
+              "2017-01-03 00:00:00"
+            ]
+          },
+          {
+            "name": "tavg",
+            "type": "DOUBLE",
+            "missing_rate": 0.1144,
+            "distinct_count": 456,
+            "min": "-27.3",
+            "max": "36.8",
+            "sample_values": [
+              "7.9",
+              "4.9",
+              "5.8"
+            ]
+          },
+          {
+            "name": "tmin",
+            "type": "DOUBLE",
+            "missing_rate": 0.0068,
+            "distinct_count": 441,
+            "min": "-29.9",
+            "max": "31.7",
+            "sample_values": [
+              "6.0",
+              "4.4",
+              "2.2"
+            ]
+          },
+          {
+            "name": "tmax",
+            "type": "DOUBLE",
+            "missing_rate": 0.0178,
+            "distinct_count": 483,
+            "min": "-23.5",
+            "max": "44.2",
+            "sample_values": [
+              "11.7",
+              "5.6",
+              "7.2"
+            ]
+          },
+          {
+            "name": "prcp",
+            "type": "DOUBLE",
+            "missing_rate": 0.5025,
+            "distinct_count": 280,
+            "min": "0.0",
+            "max": "331.0",
+            "sample_values": [
+              "54.5",
+              "0.0",
+              "0.3"
+            ]
+          },
+          {
+            "name": "snow",
+            "type": "DOUBLE",
+            "missing_rate": 0.9703,
+            "distinct_count": 51,
+            "min": "10.0",
+            "max": "551.0",
+            "sample_values": [
+              "180.0",
+              "150.0",
+              "221.0"
+            ]
+          },
+          {
+            "name": "wdir",
+            "type": "DOUBLE",
+            "missing_rate": 0.4434,
+            "distinct_count": 361,
+            "min": "0.0",
+            "max": "360.0",
+            "sample_values": [
+              "33.0",
+              "32.0",
+              "263.0"
+            ]
+          },
+          {
+            "name": "wspd",
+            "type": "DOUBLE",
+            "missing_rate": 0.1848,
+            "distinct_count": 306,
+            "min": "0.2",
+            "max": "44.4",
+            "sample_values": [
+              "9.8",
+              "20.3",
+              "26.9"
+            ]
+          },
+          {
+            "name": "wpgt",
+            "type": "DOUBLE",
+            "missing_rate": 0.9151,
+            "distinct_count": 152,
+            "min": "11.5",
+            "max": "109.1",
+            "sample_values": [
+              "31.0",
+              "35.3",
+              "63.0"
+            ]
+          },
+          {
+            "name": "pres",
+            "type": "DOUBLE",
+            "missing_rate": 0.3702,
+            "distinct_count": 379,
+            "min": "963.9",
+            "max": "1392.1",
+            "sample_values": [
+              "1029.7",
+              "1030.8",
+              "1029.9"
+            ]
+          },
+          {
+            "name": "tsun",
+            "type": "DOUBLE",
+            "missing_rate": 0.9143,
+            "distinct_count": 149,
+            "min": "0.0",
+            "max": "948.0",
+            "sample_values": [
+              "36.0",
+              "0.0",
+              "12.0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "thinking": "表名是 daily / monthly / stations，看起来不像电商或用户数据。我需要先确认字段结构，才能判断目标是否可行。",
+      "tool_name": "describe_table",
+      "tool_args": {
+        "table": "stations"
+      },
+      "tool_result": {
+        "table": "stations",
+        "row_count": 12,
+        "fields": [
+          {
+            "name": "station",
+            "type": "VARCHAR",
+            "missing_rate": 0.0,
+            "distinct_count": 12,
+            "min": "10384",
+            "max": "KJRB0",
+            "sample_values": [
+              "KJRB0",
+              "KHHR0",
+              "EGLC0"
+            ]
+          },
+          {
+            "name": "city",
+            "type": "VARCHAR",
+            "missing_rate": 0.0,
+            "distinct_count": 12,
+            "min": "Berlin",
+            "max": "Tokyo",
+            "sample_values": [
+              "New York",
+              "Los Angeles",
+              "London"
+            ]
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR",
+            "missing_rate": 0.0,
+            "distinct_count": 12,
+            "min": "Aeroparque Bs. As. Aerodrome",
+            "max": "Tokyo",
+            "sample_values": [
+              "New York / Wall Street",
+              "Hawthorne / Cypave",
+              "London / Abbey Wood"
+            ]
+          },
+          {
+            "name": "country",
+            "type": "VARCHAR",
+            "missing_rate": 0.0,
+            "distinct_count": 11,
+            "min": "AR",
+            "max": "US",
+            "sample_values": [
+              "US",
+              "GB",
+              "DE"
+            ]
+          },
+          {
+            "name": "region",
+            "type": "VARCHAR",
+            "missing_rate": 0.0833,
+            "distinct_count": 11,
+            "min": "BE",
+            "max": "TK",
+            "sample_values": [
+              "NY",
+              "CA",
+              "ENG"
+            ]
+          },
+          {
+            "name": "latitude",
+            "type": "DOUBLE",
+            "missing_rate": 0.0,
+            "distinct_count": 12,
+            "min": "-34.5667",
+            "max": "55.8333",
+            "sample_values": [
+              "40.7012",
+              "33.9228",
+              "51.5"
+            ]
+          },
+          {
+            "name": "longitude",
+            "type": "DOUBLE",
+            "missing_rate": 0.0,
+            "distinct_count": 12,
+            "min": "-118.3352",
+            "max": "151.2",
+            "sample_values": [
+              "-74.009",
+              "-118.3352",
+              "0.1167"
+            ]
+          },
+          {
+            "name": "elevation",
+            "type": "DOUBLE",
+            "missing_rate": 0.0,
+            "distinct_count": 11,
+            "min": "2.0",
+            "max": "1624.0",
+            "sample_values": [
+              "2.0",
+              "20.0",
+              "5.0"
+            ]
+          },
+          {
+            "name": "timezone",
+            "type": "VARCHAR",
+            "missing_rate": 0.0,
+            "distinct_count": 12,
+            "min": "Africa/Cairo",
+            "max": "Europe/Moscow",
+            "sample_values": [
+              "America/New_York",
+              "America/Los_Angeles",
+              "Europe/London"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "thinking": "这是气象数据，并非电商数据，先确认 monthly 的结构，同时检查各站的覆盖度。",
+      "tool_name": "describe_table",
+      "tool_args": {
+        "table": "monthly"
+      },
+      "tool_result": {
+        "table": "monthly",
+        "row_count": 211,
+        "fields": [
+          {
+            "name": "station",
+            "type": "VARCHAR",
+            "missing_rate": 0.0,
+            "distinct_count": 11,
+            "min": "10384",
+            "max": "KHHR0",
+            "sample_values": [
+              "KHHR0",
+              "EGLC0",
+              "10384"
+            ]
+          },
+          {
+            "name": "time",
+            "type": "TIMESTAMP_NS",
+            "missing_rate": 0.0,
+            "distinct_count": 24,
+            "min": "2017-01-01 00:00:00",
+            "max": "2018-12-01 00:00:00",
+            "sample_values": [
+              "2017-02-01 00:00:00",
+              "2017-05-01 00:00:00",
+              "2017-06-01 00:00:00"
+            ]
+          },
+          {
+            "name": "tavg",
+            "type": "DOUBLE",
+            "missing_rate": 0.1611,
+            "distinct_count": 131,
+            "min": "-9.1",
+            "max": "31.0",
+            "sample_values": [
+              "14.1",
+              "17.3",
+              "19.3"
+            ]
+          },
+          {
+            "name": "tmin",
+            "type": "DOUBLE",
+            "missing_rate": 0.1801,
+            "distinct_count": 121,
+            "min": "-12.1",
+            "max": "26.6",
+            "sample_values": [
+              "11.3",
+              "14.6",
+              "16.6"
+            ]
+          },
+          {
+            "name": "tmax",
+            "type": "DOUBLE",
+            "missing_rate": 0.2464,
+            "distinct_count": 125,
+            "min": "-6.2",
+            "max": "36.4",
+            "sample_values": [
+              "17.3",
+              "20.9",
+              "23.1"
+            ]
+          },
+          {
+            "name": "prcp",
+            "type": "DOUBLE",
+            "missing_rate": 0.5308,
+            "distinct_count": 93,
+            "min": "0.0",
+            "max": "949.6",
+            "sample_values": [
+              "0.0",
+              "38.1",
+              "33.5"
+            ]
+          },
+          {
+            "name": "wspd",
+            "type": "DOUBLE",
+            "missing_rate": 0.5687,
+            "distinct_count": 63,
+            "min": "4.6",
+            "max": "19.4",
+            "sample_values": [
+              "9.3",
+              "5.1",
+              "9.7"
+            ]
+          },
+          {
+            "name": "pres",
+            "type": "DOUBLE",
+            "missing_rate": 0.7204,
+            "distinct_count": 51,
+            "min": "1005.7",
+            "max": "1025.3",
+            "sample_values": [
+              "1022.5",
+              "1018.2",
+              "1016.3"
+            ]
+          },
+          {
+            "name": "tsun",
+            "type": "DOUBLE",
+            "missing_rate": 0.8863,
+            "distinct_count": 24,
+            "min": "846.0",
+            "max": "20424.0",
+            "sample_values": [
+              "3456.0",
+              "3696.0",
+              "7494.0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "thinking": "这是气象数据，并非电商数据，先确认 monthly 的结构，同时检查各站的覆盖度。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "SELECT station,\n       COUNT(*) AS n_days,\n       MIN(time)::DATE AS d_min, MAX(time)::DATE AS d_max,\n       ROUND(AVG(CASE WHEN tavg IS NULL THEN 1 ELSE 0 END)*100,1) AS tavg_null_pct,\n       ROUND(AVG(CASE WHEN tmin IS NULL THEN 1 ELSE 0 END)*100,1) AS tmin_null_pct,\n       ROUND(AVG(CASE WHEN prcp IS NULL THEN 1 ELSE 0 END)*100,1) AS prcp_null_pct,\n       ROUND(AVG(CASE WHEN wspd IS NULL THEN 1 ELSE 0 END)*100,1) AS wspd_null_pct,\n       ROUND(AVG(CASE WHEN pres IS NULL THEN 1 ELSE 0 END)*100,1) AS pres_null_pct,\n       ROUND(AVG(CASE WHEN tsun IS NULL THEN 1 ELSE 0 END)*100,1) AS tsun_null_pct\nFROM daily GROUP BY station ORDER BY n_days DESC;"
+      },
+      "tool_result": {
+        "query": "SELECT station,\n       COUNT(*) AS n_days,\n       MIN(time)::DATE AS d_min, MAX(time)::DATE AS d_max,\n       ROUND(AVG(CASE WHEN tavg IS NULL THEN 1 ELSE 0 END)*100,1) AS tavg_null_pct,\n       ROUND(AVG(CASE WHEN tmin IS NULL THEN 1 ELSE 0 END)*100,1) AS tmin_null_pct,\n       ROUND(AVG(CASE WHEN prcp IS NULL THEN 1 ELSE 0 END)*100,1) AS prcp_null_pct,\n       ROUND(AVG(CASE WHEN wspd IS NULL THEN 1 ELSE 0 END)*100,1) AS wspd_null_pct,\n       ROUND(AVG(CASE WHEN pres IS NULL THEN 1 ELSE 0 END)*100,1) AS pres_null_pct,\n       ROUND(AVG(CASE WHEN tsun IS NULL THEN 1 ELSE 0 END)*100,1) AS tsun_null_pct\nFROM daily GROUP BY station ORDER BY n_days DESC;",
+        "columns": [
+          "station",
+          "n_days",
+          "d_min",
+          "d_max",
+          "tavg_null_pct",
+          "tmin_null_pct",
+          "prcp_null_pct",
+          "wspd_null_pct",
+          "pres_null_pct",
+          "tsun_null_pct"
+        ],
+        "row_count_returned": 12,
+        "row_count_total": 12,
+        "truncated": false,
+        "rows": [
+          {
+            "station": "47662",
+            "n_days": 730,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 0.7,
+            "prcp_null_pct": 0.4,
+            "wspd_null_pct": 2.2,
+            "pres_null_pct": 2.3,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "10384",
+            "n_days": 730,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 0.0,
+            "prcp_null_pct": 0.0,
+            "wspd_null_pct": 1.2,
+            "pres_null_pct": 1.2,
+            "tsun_null_pct": 0.0
+          },
+          {
+            "station": "27612",
+            "n_days": 730,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 55.6,
+            "tmin_null_pct": 0.0,
+            "prcp_null_pct": 0.0,
+            "wspd_null_pct": 100.0,
+            "pres_null_pct": 100.0,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "43003",
+            "n_days": 730,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 0.1,
+            "prcp_null_pct": 66.2,
+            "wspd_null_pct": 1.4,
+            "pres_null_pct": 8.8,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "94768",
+            "n_days": 730,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 77.5,
+            "tmin_null_pct": 0.0,
+            "prcp_null_pct": 0.0,
+            "wspd_null_pct": 77.5,
+            "pres_null_pct": 77.5,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "87582",
+            "n_days": 730,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 0.4,
+            "prcp_null_pct": 60.5,
+            "wspd_null_pct": 1.8,
+            "pres_null_pct": 15.6,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "KHHR0",
+            "n_days": 730,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.3,
+            "tmin_null_pct": 0.3,
+            "prcp_null_pct": 17.9,
+            "wspd_null_pct": 0.4,
+            "pres_null_pct": 6.2,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "62366",
+            "n_days": 728,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 0.0,
+            "prcp_null_pct": 100.0,
+            "wspd_null_pct": 0.0,
+            "pres_null_pct": 4.0,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "63740",
+            "n_days": 725,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 6.5,
+            "prcp_null_pct": 74.5,
+            "wspd_null_pct": 19.3,
+            "pres_null_pct": 77.4,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "EGLC0",
+            "n_days": 716,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 0.0,
+            "prcp_null_pct": 100.0,
+            "wspd_null_pct": 0.3,
+            "pres_null_pct": 100.0,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "KJRB0",
+            "n_days": 651,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 0.0,
+            "prcp_null_pct": 99.8,
+            "wspd_null_pct": 13.1,
+            "pres_null_pct": 46.4,
+            "tsun_null_pct": 100.0
+          },
+          {
+            "station": "86910",
+            "n_days": 586,
+            "d_min": "2017-01-01T00:00:00.000",
+            "d_max": "2018-12-31T00:00:00.000",
+            "tavg_null_pct": 0.0,
+            "tmin_null_pct": 0.0,
+            "prcp_null_pct": 100.0,
+            "wspd_null_pct": 0.0,
+            "pres_null_pct": 0.0,
+            "tsun_null_pct": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "thinking": "结构已清楚：12 个气象站、日/月两张事实表。缺失呈强烈的“按站点 × 按字段”结构性特征。接着扫两个维度：站点间温度差异、数值合理性（气压上限 1392 hPa 物理上不可能）。",
+      "tool_name": "compare_groups",
+      "tool_args": {
+        "table": "daily",
+        "group_col": "station",
+        "metric_col": "tavg"
+      },
+      "tool_result": {
+        "table": "daily",
+        "group_col": "station",
+        "metric_col": "tavg",
+        "n_groups": 12,
+        "max_min_mean_ratio": -12.94,
+        "groups": [
+          {
+            "group": "43003",
+            "n": 730,
+            "mean": 28.6589,
+            "median": 28.75,
+            "std": 1.9084
+          },
+          {
+            "group": "62366",
+            "n": 728,
+            "mean": 23.8293,
+            "median": 24.2,
+            "std": 5.8178
+          },
+          {
+            "group": "86910",
+            "n": 586,
+            "mean": 20.563,
+            "median": 20.8,
+            "std": 3.2108
+          },
+          {
+            "group": "63740",
+            "n": 725,
+            "mean": 19.8141,
+            "median": 19.8,
+            "std": 1.6415
+          },
+          {
+            "group": "87582",
+            "n": 730,
+            "mean": 18.6771,
+            "median": 18.8,
+            "std": 5.233
+          },
+          {
+            "group": "KHHR0",
+            "n": 728,
+            "mean": 18.2092,
+            "median": 17.8,
+            "std": 3.5093
+          },
+          {
+            "group": "94768",
+            "n": 164,
+            "mean": 17.8598,
+            "median": 17.8,
+            "std": 3.8636
+          },
+          {
+            "group": "47662",
+            "n": 730,
+            "mean": 16.356,
+            "median": 16.9,
+            "std": 8.134
+          },
+          {
+            "group": "KJRB0",
+            "n": 651,
+            "mean": 13.5453,
+            "median": 13.0,
+            "std": 9.3
+          },
+          {
+            "group": "EGLC0",
+            "n": 716,
+            "mean": 12.7763,
+            "median": 12.4,
+            "std": 5.7302
+          },
+          {
+            "group": "10384",
+            "n": 730,
+            "mean": 11.2338,
+            "median": 11.25,
+            "std": 8.0435
+          },
+          {
+            "group": "27612",
+            "n": 324,
+            "mean": -2.2139,
+            "median": -2.3,
+            "std": 7.3458
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "thinking": "结构已清楚：12 个气象站、日/月两张事实表。缺失呈强烈的“按站点 × 按字段”结构性特征。接着扫两个维度：站点间温度差异、数值合理性（气压上限 1392 hPa 物理上不可能）。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "SELECT station,\n  COUNT(*) FILTER (WHERE pres > 1085) AS n_pres_gt1085,\n  COUNT(*) FILTER (WHERE pres IS NOT NULL) AS n_pres,\n  ROUND(MIN(pres),1) AS pres_min, ROUND(MAX(pres),1) AS pres_max,\n  ROUND(AVG(pres),1) AS pres_avg,\n  COUNT(*) FILTER (WHERE prcp > 100) AS n_prcp_gt100,\n  ROUND(MAX(prcp),1) AS prcp_max\nFROM daily GROUP BY station ORDER BY pres_max DESC;"
+      },
+      "tool_result": {
+        "query": "SELECT station,\n  COUNT(*) FILTER (WHERE pres > 1085) AS n_pres_gt1085,\n  COUNT(*) FILTER (WHERE pres IS NOT NULL) AS n_pres,\n  ROUND(MIN(pres),1) AS pres_min, ROUND(MAX(pres),1) AS pres_max,\n  ROUND(AVG(pres),1) AS pres_avg,\n  COUNT(*) FILTER (WHERE prcp > 100) AS n_prcp_gt100,\n  ROUND(MAX(prcp),1) AS prcp_max\nFROM daily GROUP BY station ORDER BY pres_max DESC;",
+        "columns": [
+          "station",
+          "n_pres_gt1085",
+          "n_pres",
+          "pres_min",
+          "pres_max",
+          "pres_avg",
+          "n_prcp_gt100",
+          "prcp_max"
+        ],
+        "row_count_returned": 12,
+        "row_count_total": 12,
+        "truncated": false,
+        "rows": [
+          {
+            "station": "87582",
+            "n_pres_gt1085": 1,
+            "n_pres": 616,
+            "pres_min": 963.9,
+            "pres_max": 1392.1,
+            "pres_avg": 1015.5,
+            "n_prcp_gt100": 2,
+            "prcp_max": 112.0
+          },
+          {
+            "station": "10384",
+            "n_pres_gt1085": 0,
+            "n_pres": 721,
+            "pres_min": 985.4,
+            "pres_max": 1041.6,
+            "pres_avg": 1016.2,
+            "n_prcp_gt100": 1,
+            "prcp_max": 112.8
+          },
+          {
+            "station": "KJRB0",
+            "n_pres_gt1085": 0,
+            "n_pres": 349,
+            "pres_min": 997.0,
+            "pres_max": 1035.1,
+            "pres_avg": 1027.1,
+            "n_prcp_gt100": 0,
+            "prcp_max": 54.5
+          },
+          {
+            "station": "47662",
+            "n_pres_gt1085": 0,
+            "n_pres": 713,
+            "pres_min": 992.9,
+            "pres_max": 1034.1,
+            "pres_avg": 1013.8,
+            "n_prcp_gt100": 0,
+            "prcp_max": 87.1
+          },
+          {
+            "station": "86910",
+            "n_pres_gt1085": 0,
+            "n_pres": 586,
+            "pres_min": 1005.5,
+            "pres_max": 1031.3,
+            "pres_avg": 1016.3,
+            "n_prcp_gt100": 0,
+            "prcp_max": null
+          },
+          {
+            "station": "KHHR0",
+            "n_pres_gt1085": 0,
+            "n_pres": 685,
+            "pres_min": 1001.7,
+            "pres_max": 1030.5,
+            "pres_avg": 1015.2,
+            "n_prcp_gt100": 0,
+            "prcp_max": 3.1
+          },
+          {
+            "station": "94768",
+            "n_pres_gt1085": 0,
+            "n_pres": 164,
+            "pres_min": 998.7,
+            "pres_max": 1029.4,
+            "pres_avg": 1016.0,
+            "n_prcp_gt100": 1,
+            "prcp_max": 105.6
+          },
+          {
+            "station": "62366",
+            "n_pres_gt1085": 0,
+            "n_pres": 699,
+            "pres_min": 1003.1,
+            "pres_max": 1029.3,
+            "pres_avg": 1014.0,
+            "n_prcp_gt100": 0,
+            "prcp_max": null
+          },
+          {
+            "station": "63740",
+            "n_pres_gt1085": 0,
+            "n_pres": 164,
+            "pres_min": 1012.7,
+            "pres_max": 1020.7,
+            "pres_avg": 1016.6,
+            "n_prcp_gt100": 0,
+            "prcp_max": 83.1
+          },
+          {
+            "station": "43003",
+            "n_pres_gt1085": 0,
+            "n_pres": 666,
+            "pres_min": 997.7,
+            "pres_max": 1017.1,
+            "pres_avg": 1008.8,
+            "n_prcp_gt100": 12,
+            "prcp_max": 331.0
+          },
+          {
+            "station": "EGLC0",
+            "n_pres_gt1085": 0,
+            "n_pres": 0,
+            "pres_min": null,
+            "pres_max": null,
+            "pres_avg": null,
+            "n_prcp_gt100": 0,
+            "prcp_max": null
+          },
+          {
+            "station": "27612",
+            "n_pres_gt1085": 0,
+            "n_pres": 0,
+            "pres_min": null,
+            "pres_max": null,
+            "pres_avg": null,
+            "n_prcp_gt100": 0,
+            "prcp_max": 64.7
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "thinking": "站点温度差异主要反映地理纬度（43003 热带 28.7℃ vs 27612 温带 -2.2℃），是合理差异而非异常。但两个信号浮现：`pres` 出现 1392.1 hPa（物理不可能，仅 1 条）；`monthly` 只有 11 站 / 211 行。接下来验证时间维度与日↔月表一致性。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "WITH dm AS (\n  SELECT station, date_trunc('month', time) AS m,\n         COUNT(*) AS n_days,\n         ROUND(AVG(tavg),2) AS d_tavg, ROUND(AVG(prcp),2) AS d_prcp, ROUND(SUM(prcp),1) AS d_prcp_sum\n  FROM daily GROUP BY 1,2\n)\nSELECT dm.station, dm.m, dm.n_days, dm.d_tavg, mo.tavg AS m_tavg,\n       ROUND(dm.d_tavg - mo.tavg,2) AS diff,\n       dm.d_prcp AS daily_mean_prcp, dm.d_prcp_sum, mo.prcp AS monthly_prcp\nFROM dm LEFT JOIN monthly mo\n  ON mo.station = dm.station AND date_trunc('month', mo.time) = dm.m\nORDER BY ABS(COALESCE(dm.d_tavg - mo.tavg, 99)) DESC NULLS LAST LIMIT 15;"
+      },
+      "tool_result": {
+        "query": "WITH dm AS (\n  SELECT station, date_trunc('month', time) AS m,\n         COUNT(*) AS n_days,\n         ROUND(AVG(tavg),2) AS d_tavg, ROUND(AVG(prcp),2) AS d_prcp, ROUND(SUM(prcp),1) AS d_prcp_sum\n  FROM daily GROUP BY 1,2\n)\nSELECT dm.station, dm.m, dm.n_days, dm.d_tavg, mo.tavg AS m_tavg,\n       ROUND(dm.d_tavg - mo.tavg,2) AS diff,\n       dm.d_prcp AS daily_mean_prcp, dm.d_prcp_sum, mo.prcp AS monthly_prcp\nFROM dm LEFT JOIN monthly mo\n  ON mo.station = dm.station AND date_trunc('month', mo.time) = dm.m\nORDER BY ABS(COALESCE(dm.d_tavg - mo.tavg, 99)) DESC NULLS LAST LIMIT 15;",
+        "columns": [
+          "station",
+          "m",
+          "n_days",
+          "d_tavg",
+          "m_tavg",
+          "diff",
+          "daily_mean_prcp",
+          "d_prcp_sum",
+          "monthly_prcp"
+        ],
+        "row_count_returned": 15,
+        "row_count_total": 15,
+        "truncated": false,
+        "rows": [
+          {
+            "station": "27612",
+            "m": "2017-05-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": null,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 2.68,
+            "d_prcp_sum": 83.1,
+            "monthly_prcp": 83.1
+          },
+          {
+            "station": "27612",
+            "m": "2017-07-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": null,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 3.33,
+            "d_prcp_sum": 103.2,
+            "monthly_prcp": 103.2
+          },
+          {
+            "station": "27612",
+            "m": "2018-04-01T00:00:00.000",
+            "n_days": 30,
+            "d_tavg": 19.4,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 1.55,
+            "d_prcp_sum": 46.5,
+            "monthly_prcp": 46.5
+          },
+          {
+            "station": "27612",
+            "m": "2017-09-01T00:00:00.000",
+            "n_days": 30,
+            "d_tavg": 15.5,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 1.26,
+            "d_prcp_sum": 37.7,
+            "monthly_prcp": 37.7
+          },
+          {
+            "station": "27612",
+            "m": "2018-08-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": 20.0,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 0.92,
+            "d_prcp_sum": 28.4,
+            "monthly_prcp": 28.4
+          },
+          {
+            "station": "27612",
+            "m": "2017-04-01T00:00:00.000",
+            "n_days": 30,
+            "d_tavg": 1.8,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 2.56,
+            "d_prcp_sum": 76.8,
+            "monthly_prcp": 76.8
+          },
+          {
+            "station": "27612",
+            "m": "2018-07-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": null,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 2.97,
+            "d_prcp_sum": 92.2,
+            "monthly_prcp": 92.2
+          },
+          {
+            "station": "27612",
+            "m": "2017-06-01T00:00:00.000",
+            "n_days": 30,
+            "d_tavg": null,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 4.63,
+            "d_prcp_sum": 138.8,
+            "monthly_prcp": 138.8
+          },
+          {
+            "station": "27612",
+            "m": "2017-10-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": -2.2,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 2.99,
+            "d_prcp_sum": 92.8,
+            "monthly_prcp": 92.8
+          },
+          {
+            "station": "27612",
+            "m": "2017-08-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": 18.63,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 2.2,
+            "d_prcp_sum": 68.3,
+            "monthly_prcp": 68.3
+          },
+          {
+            "station": "27612",
+            "m": "2018-09-01T00:00:00.000",
+            "n_days": 30,
+            "d_tavg": null,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 2.56,
+            "d_prcp_sum": 76.9,
+            "monthly_prcp": 76.9
+          },
+          {
+            "station": "27612",
+            "m": "2018-05-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": 16.63,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 1.96,
+            "d_prcp_sum": 60.9,
+            "monthly_prcp": 60.9
+          },
+          {
+            "station": "27612",
+            "m": "2018-06-01T00:00:00.000",
+            "n_days": 30,
+            "d_tavg": null,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 1.86,
+            "d_prcp_sum": 55.9,
+            "monthly_prcp": 55.9
+          },
+          {
+            "station": "27612",
+            "m": "2018-10-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": -0.5,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 1.8,
+            "d_prcp_sum": 55.8,
+            "monthly_prcp": 55.8
+          },
+          {
+            "station": "94768",
+            "m": "2017-01-01T00:00:00.000",
+            "n_days": 31,
+            "d_tavg": null,
+            "m_tavg": null,
+            "diff": null,
+            "daily_mean_prcp": 1.56,
+            "d_prcp_sum": 48.4,
+            "monthly_prcp": 48.4
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "thinking": "站点温度差异主要反映地理纬度（43003 热带 28.7℃ vs 27612 温带 -2.2℃），是合理差异而非异常。但两个信号浮现：`pres` 出现 1392.1 hPa（物理不可能，仅 1 条）；`monthly` 只有 11 站 / 211 行。接下来验证时间维度与日↔月表一致性。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "SELECT EXTRACT(month FROM time) AS mon,\n       COUNT(DISTINCT station) AS n_stations,\n       ROUND(AVG(tavg),1) AS avg_tavg,\n       COUNT(*) FILTER (WHERE tavg IS NULL) AS tavg_null_rows,\n       COUNT(*) AS rows\nFROM daily GROUP BY 1 ORDER BY 1;"
+      },
+      "tool_result": {
+        "query": "SELECT EXTRACT(month FROM time) AS mon,\n       COUNT(DISTINCT station) AS n_stations,\n       ROUND(AVG(tavg),1) AS avg_tavg,\n       COUNT(*) FILTER (WHERE tavg IS NULL) AS tavg_null_rows,\n       COUNT(*) AS rows\nFROM daily GROUP BY 1 ORDER BY 1;",
+        "columns": [
+          "mon",
+          "n_stations",
+          "avg_tavg",
+          "tavg_null_rows",
+          "rows"
+        ],
+        "row_count_returned": 12,
+        "row_count_total": 12,
+        "truncated": false,
+        "rows": [
+          {
+            "mon": 1,
+            "n_stations": 12,
+            "avg_tavg": 12.3,
+            "tavg_null_rows": 62,
+            "rows": 719
+          },
+          {
+            "mon": 2,
+            "n_stations": 12,
+            "avg_tavg": 12.6,
+            "tavg_null_rows": 56,
+            "rows": 659
+          },
+          {
+            "mon": 3,
+            "n_stations": 12,
+            "avg_tavg": 14.3,
+            "tavg_null_rows": 62,
+            "rows": 737
+          },
+          {
+            "mon": 4,
+            "n_stations": 12,
+            "avg_tavg": 18.1,
+            "tavg_null_rows": 117,
+            "rows": 705
+          },
+          {
+            "mon": 5,
+            "n_stations": 12,
+            "avg_tavg": 20.0,
+            "tavg_null_rows": 117,
+            "rows": 716
+          },
+          {
+            "mon": 6,
+            "n_stations": 12,
+            "avg_tavg": 21.0,
+            "tavg_null_rows": 120,
+            "rows": 687
+          },
+          {
+            "mon": 7,
+            "n_stations": 12,
+            "avg_tavg": 22.1,
+            "tavg_null_rows": 115,
+            "rows": 720
+          },
+          {
+            "mon": 8,
+            "n_stations": 12,
+            "avg_tavg": 21.9,
+            "tavg_null_rows": 85,
+            "rows": 725
+          },
+          {
+            "mon": 9,
+            "n_stations": 12,
+            "avg_tavg": 20.8,
+            "tavg_null_rows": 88,
+            "rows": 690
+          },
+          {
+            "mon": 10,
+            "n_stations": 12,
+            "avg_tavg": 19.4,
+            "tavg_null_rows": 91,
+            "rows": 711
+          },
+          {
+            "mon": 11,
+            "n_stations": 12,
+            "avg_tavg": 15.3,
+            "tavg_null_rows": 30,
+            "rows": 707
+          },
+          {
+            "mon": 12,
+            "n_stations": 12,
+            "avg_tavg": 13.6,
+            "tavg_null_rows": 31,
+            "rows": 740
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "thinking": "关键发现：`monthly.prcp` 与日表 `SUM(prcp)` **完全相等**（83.1=83.1、103.2=103.2…），说明 monthly 是 daily 的派生汇总表。但 station 27612 的日 tavg 出现 10 月 = -2.2℃ 这类可疑值，且 tavg 缺失随季节波动（4–7 月 117–120 条 vs 11–12 月 30–31 条）。下一步查主键重复与站点映射，并验证 tavg 与 tmin/tmax 的一致性。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "SELECT (SELECT COUNT(*) FROM daily) AS total_rows,\n       (SELECT COUNT(*) FROM (SELECT DISTINCT station, time FROM daily)) AS distinct_pairs,\n       (SELECT COUNT(*) FROM (SELECT station, time FROM daily GROUP BY 1,2 HAVING COUNT(*)>1)) AS dup_pairs;\nSELECT s.station, s.city, s.country, s.region, s.latitude, s.longitude, s.elevation, s.timezone,\n       COUNT(d.time) AS n_daily_rows\nFROM stations s LEFT JOIN daily d ON d.station = s.station\nGROUP BY ALL ORDER BY s.latitude;"
+      },
+      "tool_result": {
+        "query": "SELECT (SELECT COUNT(*) FROM daily) AS total_rows,\n       (SELECT COUNT(*) FROM (SELECT DISTINCT station, time FROM daily)) AS distinct_pairs,\n       (SELECT COUNT(*) FROM (SELECT station, time FROM daily GROUP BY 1,2 HAVING COUNT(*)>1)) AS dup_pairs;\nSELECT s.station, s.city, s.country, s.region, s.latitude, s.longitude, s.elevation, s.timezone,\n       COUNT(d.time) AS n_daily_rows\nFROM stations s LEFT JOIN daily d ON d.station = s.station\nGROUP BY ALL ORDER BY s.latitude;",
+        "columns": [
+          "station",
+          "city",
+          "country",
+          "region",
+          "latitude",
+          "longitude",
+          "elevation",
+          "timezone",
+          "n_daily_rows"
+        ],
+        "row_count_returned": 12,
+        "row_count_total": 12,
+        "truncated": false,
+        "rows": [
+          {
+            "station": "87582",
+            "city": "Buenos Aires",
+            "country": "AR",
+            "region": "C",
+            "latitude": -34.5667,
+            "longitude": -58.4167,
+            "elevation": 6.0,
+            "timezone": "America/Argentina/Buenos_Aires",
+            "n_daily_rows": 730
+          },
+          {
+            "station": "94768",
+            "city": "Sydney",
+            "country": "AU",
+            "region": "NSW",
+            "latitude": -33.9,
+            "longitude": 151.2,
+            "elevation": 39.0,
+            "timezone": "Australia/Sydney",
+            "n_daily_rows": 730
+          },
+          {
+            "station": "86910",
+            "city": "Sao Paulo",
+            "country": "BR",
+            "region": "SP",
+            "latitude": -23.4964,
+            "longitude": -46.62,
+            "elevation": 792.0,
+            "timezone": "America/Sao_Paulo",
+            "n_daily_rows": 586
+          },
+          {
+            "station": "63740",
+            "city": "Nairobi",
+            "country": "KE",
+            "region": null,
+            "latitude": -1.3167,
+            "longitude": 36.9333,
+            "elevation": 1624.0,
+            "timezone": "Africa/Nairobi",
+            "n_daily_rows": 725
+          },
+          {
+            "station": "43003",
+            "city": "Mumbai",
+            "country": "IN",
+            "region": "MM",
+            "latitude": 19.1167,
+            "longitude": 72.85,
+            "elevation": 8.0,
+            "timezone": "Asia/Kolkata",
+            "n_daily_rows": 730
+          },
+          {
+            "station": "62366",
+            "city": "Cairo",
+            "country": "EG",
+            "region": "QHR",
+            "latitude": 30.1333,
+            "longitude": 31.4,
+            "elevation": 64.0,
+            "timezone": "Africa/Cairo",
+            "n_daily_rows": 728
+          },
+          {
+            "station": "KHHR0",
+            "city": "Los Angeles",
+            "country": "US",
+            "region": "CA",
+            "latitude": 33.9228,
+            "longitude": -118.3352,
+            "elevation": 20.0,
+            "timezone": "America/Los_Angeles",
+            "n_daily_rows": 730
+          },
+          {
+            "station": "47662",
+            "city": "Tokyo",
+            "country": "JP",
+            "region": "TK",
+            "latitude": 35.6833,
+            "longitude": 139.7667,
+            "elevation": 5.0,
+            "timezone": "Asia/Tokyo",
+            "n_daily_rows": 730
+          },
+          {
+            "station": "KJRB0",
+            "city": "New York",
+            "country": "US",
+            "region": "NY",
+            "latitude": 40.7012,
+            "longitude": -74.009,
+            "elevation": 2.0,
+            "timezone": "America/New_York",
+            "n_daily_rows": 651
+          },
+          {
+            "station": "EGLC0",
+            "city": "London",
+            "country": "GB",
+            "region": "ENG",
+            "latitude": 51.5,
+            "longitude": 0.1167,
+            "elevation": 5.0,
+            "timezone": "Europe/London",
+            "n_daily_rows": 716
+          },
+          {
+            "station": "10384",
+            "city": "Berlin",
+            "country": "DE",
+            "region": "BE",
+            "latitude": 52.4667,
+            "longitude": 13.4,
+            "elevation": 50.0,
+            "timezone": "Europe/Berlin",
+            "n_daily_rows": 730
+          },
+          {
+            "station": "27612",
+            "city": "Moscow",
+            "country": "RU",
+            "region": "MOS",
+            "latitude": 55.8333,
+            "longitude": 37.6167,
+            "elevation": 156.0,
+            "timezone": "Europe/Moscow",
+            "n_daily_rows": 730
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "thinking": "关键发现：`monthly.prcp` 与日表 `SUM(prcp)` **完全相等**（83.1=83.1、103.2=103.2…），说明 monthly 是 daily 的派生汇总表。但 station 27612 的日 tavg 出现 10 月 = -2.2℃ 这类可疑值，且 tavg 缺失随季节波动（4–7 月 117–120 条 vs 11–12 月 30–31 条）。下一步查主键重复与站点映射，并验证 tavg 与 tmin/tmax 的一致性。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "SELECT station,\n  COUNT(*) FILTER (WHERE tavg IS NOT NULL AND tmin IS NOT NULL AND tmax IS NOT NULL) AS n_all3,\n  ROUND(AVG(ABS(tavg - (tmin+tmax)/2)),2) AS mean_abs_gap_tavg_vs_mid,\n  ROUND(AVG(tavg),1) AS avg_tavg, ROUND(AVG(tmin),1) AS avg_tmin, ROUND(AVG(tmax),1) AS avg_tmax,\n  COUNT(*) FILTER (WHERE tavg IS NULL AND tmin IS NOT NULL AND tmax IS NOT NULL) AS tavg_null_but_minmax_ok\nFROM daily GROUP BY station ORDER BY mean_abs_gap_tavg_vs_mid DESC NULLS LAST;"
+      },
+      "tool_result": {
+        "query": "SELECT station,\n  COUNT(*) FILTER (WHERE tavg IS NOT NULL AND tmin IS NOT NULL AND tmax IS NOT NULL) AS n_all3,\n  ROUND(AVG(ABS(tavg - (tmin+tmax)/2)),2) AS mean_abs_gap_tavg_vs_mid,\n  ROUND(AVG(tavg),1) AS avg_tavg, ROUND(AVG(tmin),1) AS avg_tmin, ROUND(AVG(tmax),1) AS avg_tmax,\n  COUNT(*) FILTER (WHERE tavg IS NULL AND tmin IS NOT NULL AND tmax IS NOT NULL) AS tavg_null_but_minmax_ok\nFROM daily GROUP BY station ORDER BY mean_abs_gap_tavg_vs_mid DESC NULLS LAST;",
+        "columns": [
+          "station",
+          "n_all3",
+          "mean_abs_gap_tavg_vs_mid",
+          "avg_tavg",
+          "avg_tmin",
+          "avg_tmax",
+          "tavg_null_but_minmax_ok"
+        ],
+        "row_count_returned": 12,
+        "row_count_total": 12,
+        "truncated": false,
+        "rows": [
+          {
+            "station": "43003",
+            "n_all3": 720,
+            "mean_abs_gap_tavg_vs_mid": 1.2,
+            "avg_tavg": 28.7,
+            "avg_tmin": 22.7,
+            "avg_tmax": 32.5,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "47662",
+            "n_all3": 724,
+            "mean_abs_gap_tavg_vs_mid": 0.88,
+            "avg_tavg": 16.4,
+            "avg_tmin": 12.7,
+            "avg_tmax": 20.7,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "86910",
+            "n_all3": 586,
+            "mean_abs_gap_tavg_vs_mid": 0.83,
+            "avg_tavg": 20.6,
+            "avg_tmin": 17.0,
+            "avg_tmax": 25.7,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "87582",
+            "n_all3": 724,
+            "mean_abs_gap_tavg_vs_mid": 0.73,
+            "avg_tavg": 18.7,
+            "avg_tmin": 15.2,
+            "avg_tmax": 23.0,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "94768",
+            "n_all3": 164,
+            "mean_abs_gap_tavg_vs_mid": 0.7,
+            "avg_tavg": 17.9,
+            "avg_tmin": 15.1,
+            "avg_tmax": 23.5,
+            "tavg_null_but_minmax_ok": 566
+          },
+          {
+            "station": "63740",
+            "n_all3": 590,
+            "mean_abs_gap_tavg_vs_mid": 0.63,
+            "avg_tavg": 19.8,
+            "avg_tmin": 14.5,
+            "avg_tmax": 25.5,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "KHHR0",
+            "n_all3": 728,
+            "mean_abs_gap_tavg_vs_mid": 0.62,
+            "avg_tavg": 18.2,
+            "avg_tmin": 14.9,
+            "avg_tmax": 22.6,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "27612",
+            "n_all3": 324,
+            "mean_abs_gap_tavg_vs_mid": 0.59,
+            "avg_tavg": -2.2,
+            "avg_tmin": 2.8,
+            "avg_tmax": 10.4,
+            "tavg_null_but_minmax_ok": 406
+          },
+          {
+            "station": "KJRB0",
+            "n_all3": 651,
+            "mean_abs_gap_tavg_vs_mid": 0.48,
+            "avg_tavg": 13.5,
+            "avg_tmin": 10.3,
+            "avg_tmax": 17.4,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "10384",
+            "n_all3": 730,
+            "mean_abs_gap_tavg_vs_mid": 0.46,
+            "avg_tavg": 11.2,
+            "avg_tmin": 7.1,
+            "avg_tmax": 15.4,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "EGLC0",
+            "n_all3": 716,
+            "mean_abs_gap_tavg_vs_mid": 0.36,
+            "avg_tavg": 12.8,
+            "avg_tmin": 9.7,
+            "avg_tmax": 16.0,
+            "tavg_null_but_minmax_ok": 0
+          },
+          {
+            "station": "62366",
+            "n_all3": 728,
+            "mean_abs_gap_tavg_vs_mid": 0.36,
+            "avg_tavg": 23.8,
+            "avg_tmin": 19.3,
+            "avg_tmax": 28.8,
+            "tavg_null_but_minmax_ok": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "thinking": "站名映射出来了：27612 = 莫斯科（年均温应约 6℃，但 `tavg` 均值算出 -2.2℃，而 `tmin`/`tmax` 均值 2.8/10.4 → 中值 6.6℃）。这与“tavg 与 (tmin+tmax)/2 平均只差 0.59”自相矛盾，必须直接核对原始行。同时补查主键重复（8516 行 vs 12 站 × 730 天）。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "SELECT COUNT(*) AS n_all3,\n       ROUND(AVG(tavg),2) AS avg_tavg_subset,\n       ROUND(AVG((tmin+tmax)/2),2) AS avg_mid_subset,\n       ROUND(AVG(ABS(tavg-(tmin+tmax)/2)),2) AS aaGap,\n       COUNT(*) FILTER (WHERE tavg < (tmin+tmax)/2 - 3) AS n_tavg_below_mid3,\n       MIN(tavg) AS min_tavg, MAX(tavg) AS max_tavg,\n       MIN(time)::DATE AS first_day, MAX(time)::DATE AS last_day\nFROM daily\nWHERE station='27612' AND tavg IS NOT NULL AND tmin IS NOT NULL AND tmax IS NOT NULL;"
+      },
+      "tool_result": {
+        "query": "SELECT COUNT(*) AS n_all3,\n       ROUND(AVG(tavg),2) AS avg_tavg_subset,\n       ROUND(AVG((tmin+tmax)/2),2) AS avg_mid_subset,\n       ROUND(AVG(ABS(tavg-(tmin+tmax)/2)),2) AS aaGap,\n       COUNT(*) FILTER (WHERE tavg < (tmin+tmax)/2 - 3) AS n_tavg_below_mid3,\n       MIN(tavg) AS min_tavg, MAX(tavg) AS max_tavg,\n       MIN(time)::DATE AS first_day, MAX(time)::DATE AS last_day\nFROM daily\nWHERE station='27612' AND tavg IS NOT NULL AND tmin IS NOT NULL AND tmax IS NOT NULL;",
+        "columns": [
+          "n_all3",
+          "avg_tavg_subset",
+          "avg_mid_subset",
+          "aaGap",
+          "n_tavg_below_mid3",
+          "min_tavg",
+          "max_tavg",
+          "first_day",
+          "last_day"
+        ],
+        "row_count_returned": 1,
+        "row_count_total": 1,
+        "truncated": false,
+        "rows": [
+          {
+            "n_all3": 324,
+            "avg_tavg_subset": -2.21,
+            "avg_mid_subset": -2.19,
+            "aaGap": 0.59,
+            "n_tavg_below_mid3": 4,
+            "min_tavg": -27.3,
+            "max_tavg": 25.2,
+            "first_day": "2017-01-01T00:00:00.000",
+            "last_day": "2018-12-31T00:00:00.000"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "thinking": "站名映射出来了：27612 = 莫斯科（年均温应约 6℃，但 `tavg` 均值算出 -2.2℃，而 `tmin`/`tmax` 均值 2.8/10.4 → 中值 6.6℃）。这与“tavg 与 (tmin+tmax)/2 平均只差 0.59”自相矛盾，必须直接核对原始行。同时补查主键重复（8516 行 vs 12 站 × 730 天）。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "SELECT station, time, COUNT(*) AS n\nFROM daily GROUP BY 1,2 HAVING COUNT(*)>1 ORDER BY n DESC;\nSELECT COUNT(*) AS n_pairs,\n       COUNT(*) FILTER (WHERE n_days < 2) AS pairs_single_day,\n       MIN(n_days) AS min_days, MAX(n_days) AS max_days\nFROM (SELECT station, EXTRACT(month FROM time) AS m, COUNT(*) AS n_days, MIN(time)::DATE AS d1 FROM daily GROUP BY 1,2) t;"
+      },
+      "tool_result": {
+        "query": "SELECT station, time, COUNT(*) AS n\nFROM daily GROUP BY 1,2 HAVING COUNT(*)>1 ORDER BY n DESC;\nSELECT COUNT(*) AS n_pairs,\n       COUNT(*) FILTER (WHERE n_days < 2) AS pairs_single_day,\n       MIN(n_days) AS min_days, MAX(n_days) AS max_days\nFROM (SELECT station, EXTRACT(month FROM time) AS m, COUNT(*) AS n_days, MIN(time)::DATE AS d1 FROM daily GROUP BY 1,2) t;",
+        "columns": [
+          "n_pairs",
+          "pairs_single_day",
+          "min_days",
+          "max_days"
+        ],
+        "row_count_returned": 1,
+        "row_count_total": 1,
+        "truncated": false,
+        "rows": [
+          {
+            "n_pairs": 144,
+            "pairs_single_day": 0,
+            "min_days": 36,
+            "max_days": 62
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "thinking": "27612 的 tavg 在其有值的 324 天里与 (tmin+tmax)/2 完全吻合（-2.21 vs -2.19），说明单位没问题；矛盾出在**缺失结构**：有值的那 324 天异常偏冷（子集均值 -2.2℃，而全期 tmin/tmax 均值推断出的中值约 6.6℃）。也就是说 tavg 恰好在偏暖的日子缺失。最后一步验证这个缺失是否按月规律、并在悉尼站是否复现。",
+      "tool_name": "run_sql",
+      "tool_args": {
+        "query": "SELECT station, EXTRACT(month FROM time) AS mon,\n       COUNT(*) AS n,\n       COUNT(*) FILTER (WHERE tavg IS NULL) AS n_tavg_null,\n       ROUND(AVG((tmin+tmax)/2) FILTER (WHERE tavg IS NULL),1) AS mid_when_null,\n       ROUND(AVG((tmin+tmax)/2) FILTER (WHERE tavg IS NOT NULL),1) AS mid_when_present\nFROM daily\nWHERE station IN ('27612','94768')\nGROUP BY 1,2 ORDER BY station, mon;"
+      },
+      "tool_result": {
+        "query": "SELECT station, EXTRACT(month FROM time) AS mon,\n       COUNT(*) AS n,\n       COUNT(*) FILTER (WHERE tavg IS NULL) AS n_tavg_null,\n       ROUND(AVG((tmin+tmax)/2) FILTER (WHERE tavg IS NULL),1) AS mid_when_null,\n       ROUND(AVG((tmin+tmax)/2) FILTER (WHERE tavg IS NOT NULL),1) AS mid_when_present\nFROM daily\nWHERE station IN ('27612','94768')\nGROUP BY 1,2 ORDER BY station, mon;",
+        "columns": [
+          "station",
+          "mon",
+          "n",
+          "n_tavg_null",
+          "mid_when_null",
+          "mid_when_present"
+        ],
+        "row_count_returned": 24,
+        "row_count_total": 24,
+        "truncated": false,
+        "rows": [
+          {
+            "station": "27612",
+            "mon": 1,
+            "n": 62,
+            "n_tavg_null": 0,
+            "mid_when_null": null,
+            "mid_when_present": -6.0
+          },
+          {
+            "station": "27612",
+            "mon": 2,
+            "n": 56,
+            "n_tavg_null": 0,
+            "mid_when_null": null,
+            "mid_when_present": -6.9
+          },
+          {
+            "station": "27612",
+            "mon": 3,
+            "n": 62,
+            "n_tavg_null": 0,
+            "mid_when_null": null,
+            "mid_when_present": -1.3
+          },
+          {
+            "station": "27612",
+            "mon": 4,
+            "n": 60,
+            "n_tavg_null": 57,
+            "mid_when_null": 6.8,
+            "mid_when_present": 6.8
+          },
+          {
+            "station": "27612",
+            "mon": 5,
+            "n": 62,
+            "n_tavg_null": 55,
+            "mid_when_null": 13.1,
+            "mid_when_present": 17.3
+          },
+          {
+            "station": "27612",
+            "mon": 6,
+            "n": 60,
+            "n_tavg_null": 60,
+            "mid_when_null": 16.0,
+            "mid_when_present": null
+          },
+          {
+            "station": "27612",
+            "mon": 7,
+            "n": 62,
+            "n_tavg_null": 62,
+            "mid_when_null": 19.5,
+            "mid_when_present": null
+          },
+          {
+            "station": "27612",
+            "mon": 8,
+            "n": 62,
+            "n_tavg_null": 54,
+            "mid_when_null": 19.4,
+            "mid_when_present": 18.8
+          },
+          {
+            "station": "27612",
+            "mon": 9,
+            "n": 60,
+            "n_tavg_null": 58,
+            "mid_when_null": 14.1,
+            "mid_when_present": 17.6
+          },
+          {
+            "station": "27612",
+            "mon": 10,
+            "n": 62,
+            "n_tavg_null": 60,
+            "mid_when_null": 6.5,
+            "mid_when_present": -1.0
+          },
+          {
+            "station": "27612",
+            "mon": 11,
+            "n": 60,
+            "n_tavg_null": 0,
+            "mid_when_null": null,
+            "mid_when_present": -0.2
+          },
+          {
+            "station": "27612",
+            "mon": 12,
+            "n": 62,
+            "n_tavg_null": 0,
+            "mid_when_null": null,
+            "mid_when_present": -2.9
+          },
+          {
+            "station": "94768",
+            "mon": 1,
+            "n": 62,
+            "n_tavg_null": 62,
+            "mid_when_null": 24.8,
+            "mid_when_present": null
+          },
+          {
+            "station": "94768",
+            "mon": 2,
+            "n": 56,
+            "n_tavg_null": 56,
+            "mid_when_null": 24.1,
+            "mid_when_present": null
+          },
+          {
+            "station": "94768",
+            "mon": 3,
+            "n": 62,
+            "n_tavg_null": 62,
+            "mid_when_null": 22.9,
+            "mid_when_present": null
+          },
+          {
+            "station": "94768",
+            "mon": 4,
+            "n": 60,
+            "n_tavg_null": 60,
+            "mid_when_null": 20.6,
+            "mid_when_present": null
+          },
+          {
+            "station": "94768",
+            "mon": 5,
+            "n": 62,
+            "n_tavg_null": 62,
+            "mid_when_null": 16.8,
+            "mid_when_present": null
+          },
+          {
+            "station": "94768",
+            "mon": 6,
+            "n": 60,
+            "n_tavg_null": 60,
+            "mid_when_null": 13.9,
+            "mid_when_present": null
+          },
+          {
+            "station": "94768",
+            "mon": 7,
+            "n": 62,
+            "n_tavg_null": 51,
+            "mid_when_null": 13.8,
+            "mid_when_present": 14.7
+          },
+          {
+            "station": "94768",
+            "mon": 8,
+            "n": 62,
+            "n_tavg_null": 31,
+            "mid_when_null": 14.5,
+            "mid_when_present": 14.3
+          },
+          {
+            "station": "94768",
+            "mon": 9,
+            "n": 60,
+            "n_tavg_null": 30,
+            "mid_when_null": 17.7,
+            "mid_when_present": 16.1
+          },
+          {
+            "station": "94768",
+            "mon": 10,
+            "n": 62,
+            "n_tavg_null": 31,
+            "mid_when_null": 20.0,
+            "mid_when_present": 18.3
+          },
+          {
+            "station": "94768",
+            "mon": 11,
+            "n": 60,
+            "n_tavg_null": 30,
+            "mid_when_null": 20.4,
+            "mid_when_present": 20.9
+          },
+          {
+            "station": "94768",
+            "mon": 12,
+            "n": 62,
+            "n_tavg_null": 31,
+            "mid_when_null": 23.8,
+            "mid_when_present": 23.1
+          }
+        ]
+      }
+    }
+  ],
+  "final_report": "已拿到足够证据，停止探索（共 8 轮 / 14 次工具调用）。以下是报告。\n\n---\n\n## 目标可行性判断（先回答“用户复购率”）\n\n**完全不支持。** 库内只有 3 张表：`daily`（8516 行）、`monthly`（211 行）、`stations`（12 行）。实体是 **12 个气象站 × 2017-01-01 至 2018-12-31 共 730 天** 的逐日气象观测（tavg/tmin/tmax/prcp/snow/wdir/wspd/pres/tsun），表间关系是 `daily.station`、`monthly.station` → `stations.station`。\n\n库中**没有用户、订单、交易、会话、商品、支付任何一张用户级实体表**——没有任何字段能标识“谁买了什么、买了几次”。因此复购率（重复购买用户占比、复购间隔、复购次数分布）**在本库无法计算**，任何试图用“site/站点的重复出现次数”硬凑的“复购”指标都是语义错配，我不会这样做。下文转为报告这份数据实际支持的分析发现，并在“分析路径建议”中说明它真正适合的分析形态。\n\n（也顺带说明：本库无采样随机性疑虑——`stations` 只有 12 条，是完整站点清单而非抽样；但 `daily` 的字段缺失极不均匀，见发现 1。）\n\n---\n\n## 候选发现\n\n### 发现 1：缺失不是随机的，而是“按站点 × 按字段”整列结构性缺失\n- **发现了什么**：`prcp` 在 62366(Cairo)、EGLC0(London)、86910(Sao Paulo) 三站缺失 **100.0%**，KJRB0(New York) **99.8%**；`tsun` 在 12 站中有 **11 站缺失 100.0%**（仅 10384/Berlin 为 0%）；`pres` 在 EGLC0、27612(Moscow) 缺失 **100.0%**。字段级整体缺失率：`snow` 97.0%、`tsun` 91.4%、`prcp` 50.3%、`wdir` 44.3%、`pres` 37.0%（第 2 轮 describe 结果）。\n- **为什么值得关注**：这不是“偶发漏报”，而是站点仪器/上报能力的结构性差异。任何跨站比较（尤其降水、日照、气压）都会在不知不觉中把样本限制到少数几站，产生“看起来是地理差异、实则是监测能力差异”的伪结论。\n- **证据强度**：strong（计数型证据，分母明确：每站 730 天）。局限：缺失原因（设备、上报规则、源数据截断）无元数据可证，只能标为假设。\n- **用了几步**：第 2–3 轮。\n\n### 发现 2：`tavg` 按季节整段缺失，直接求均值会严重失真（已量化偏差幅度）\n- **发现了什么**：Moscow(27612) 的 `tavg` 缺失 406/730 = **55.6%**，且集中在暖季：6 月 60/60 天全缺、7 月 62/62 天全缺，而 11/12/1/2/3 月 **0 缺失**。有值的 324 天均值 = **-2.2℃**，但这 324 天与 `(tmin+tmax)/2` 几乎完全一致（-2.21 vs -2.19，平均绝对差 0.59），说明单位没问题、纯粹是**样本选择偏差**：全期 `tmin` 均值 2.8℃、`tmax` 均值 10.4℃（反推中值约 6.6℃），与 -2.2℃ 差 8℃ 以上。Sydney(94768) 呈镜像：`tavg` 缺失 566/730 = **77.5%**，1–6 月 100% 缺失（62/56/62/60/62/60），7–12 月才约半数有值。\n- **为什么值得关注**：只测“越冬季节”的站，年均温会被系统性低估约 8℃；南北半球两站方向相反，说明是源数据分季节覆盖、而非站点异常。凡是用 `tavg` 做年均值/趋势/排名的地方，这两站都会成为被拉偏的离群点（Moscow 年均 -2.2℃ 会稳居“最冷站”，而用 tmin/tmax 推断它并非如此）。各分组 n 为 56–62 天，远超样本量下限 10，可放心采信。\n- **证据强度**：strong（月度粒度、样本充足、并用 tmin/tmax 做了交叉验证）。局限：无法确认缺失是“设备只在冷季运行”还是“上游导出截断”。\n- **用了几步**：第 3 轮发现缺失率 → 第 6–7 轮核对 tavg 与 (tmin+tmax)/2 一致性 → 第 8 轮按月拆分确认季节结构（共 3 层，已达深挖上限）。\n\n### 发现 3：`monthly` 是 `daily` 的派生汇总表，但少一个站点，且两表指标口径不同（一个是和、一个是均值）\n- **发现了什么**：抽查 Moscow 的 12 个站-月，`monthly.prcp` 与 `daily` 按月 `SUM(prcp)` **完全相等**（83.1=83.1、103.2=103.2、46.5=46.5、138.8=138.8…），说明 `prcp` 在月表是**月累计量**；而 `tavg` 在月表是**均值**口径。同时 `monthly` 只有 **11 个 distinct station**（`daily` 有 12 个），211 行 vs 理论 11×24=264，存在站点与月份的缺行。\n- **为什么值得关注**：混用两表时若把 `prcp` 当成“月均日降水”，数值会被放大 ~30 倍；且用 `monthly` 做站点盘点会静默漏掉 1 站。这也意味着 `monthly` 不带来新信息，做分析应以 `daily` 为底表、按月自行聚合（可控缺失策略）。\n- **证据强度**：medium–strong（prcp 等价性为抽查 12 个站-月的一致结果，未穷举 211 行；缺失哪一站未定位）。\n- **用了几步**：第 5 轮（日↔月 join 比对）。\n\n### 发现 4：出现物理上不可能的气压值，但仅 1 条，属单点录入异常\n- **发现了什么**：Buenos Aires(87582) 出现 `pres = 1392.1 hPa`（该站 616 条非空记录中 >1085 hPa 的仅 **1 条**），同一站 `pres` 最小值 963.9 hPa，而其海拔仅 6 m——两点在地球海平面气压可能范围内都站不住（平均 1015.5 hPa，min/max 严重离群）。其余 11 站 `pres` 最大值均在 1017–1042 区间。另有 Mumbai(43003) `prcp` 最大 331.0 mm 且有 12 天 >100 mm，与热带季风气候一致，**判定为合理极值、非异常**。\n- **为什么值得关注**：极少数坏值足以毁掉气压相关的均值/极值统计，做气压分析前需要按 870–1085 hPa 物理区间做硬过滤；同时“同一站同时出现超高与超低压”更像录入/单位错误而非天气事件。\n- **证据强度**：weak（单站单条记录，n=1，无法做组间或结构分析；且本例属小样本，仅作数据质量标记，不作定性结论）。\n- **用了几步**：第 4 轮。\n\n### 发现 5：站点时间覆盖不齐（244 个站点-日空缺），跨站比较需先对齐窗口\n- **发现了什么**：12 站 × 730 天 = 8760 个理论站点-日，实际 8516 行，缺 244 个。各站行数：86910(Sao Paulo) **586**、KJRB0(New York) **651**、EGLC0(London) 716、63740(Nairobi) 725、62366(Cairo) 728，另 6 站为 730。各站起止日期均为 2017-01-01 至 2018-12-31，所以缺的是**中间断档**而非首尾截断。\n- **为什么值得关注**：Sao Paulo 缺了近 20% 的天数，若直接比较“各站降水总量/高温天数”，它会因为缺天数而系统性偏低——这类偏差会被误读成气候差异。\n- **证据强度**：medium（行数为精确计数；但主键唯一性我**未能验证**：多语句查询只返回了最后一条结果，`(station,time)` 重复情况未取到，因此不能断言“无重复主键”）。\n- **用了几步**：第 3 轮、第 7 轮。\n\n**已扫但无信号的维度**：① 季节趋势——按月平均 `tavg` 从 1 月 12.3℃ 平滑升至 7 月 22.1℃ 再回落（南北半球混合后的合理形状，12 个月均有 12 站覆盖）；② 站间温度差异——43003(Mumbai) 28.7℃ vs 27612(Moscow) -2.2℃，极差悬殊但由纬度/气候决定（17°N vs 55.8°N），非数据异常（真正的异常在发现 2 的缺失结构）；③ 时间范围一致性——三表均为 2017–2018 两年，无越界日期。\n\n---\n\n### 针对你目标的分析路径建议\n\n**先说结论：本库任何表、任何字段都无法落到“用户/订单”粒度，因此不支持复购率分析，不做强行映射。** 若你的真实意图是“分析某类实体的重复出现/回访行为”，这份数据唯一能承载的近似形态是**站点级的重复观测**，但那不是业务意义上的复购。可行路径只有两条：\n\n1. **换数据**（推荐）：复购率需要的最小字段集是 `user_id`、`order_id`、`order_time`、`order_amount`（可选 `category`/`channel`）。请提供包含订单表与用户表的库。拿到后的标准第一步：以 `user_id` 为单位统计订单数，`复购率 = 订单数≥2 的用户数 / 有订单用户数`；先核对 `order_id` 唯一性与退款/取消订单口径，再决定分母。**预测建模本身超出本工具范围**，这里只能做描述性与分群归因。\n2. **在本库做“跨站对比方法学”的替代分析**（描述性、非预测）：以 `daily` 为唯一底表（`station` + `time` 为键），先建“站点 × 月”中间表，把每个指标的**有效观测天数**作为独立列一并输出，再算均值——这样可避免发现 1/2/5 的偏差。具体到字段：温度类用 `tmin`/`tmax`（覆盖好，各站缺失 ≤6.5%）而非 `tavg`；降水只用 `prcp` 覆盖完整的 6 站（10384、27612、43003、87582、94768、63740、KHHR0 需按缺失率二次过滤）；`tsun`、`snow`、`wdir` 因缺失 >44% 建议弃用。\n3. **可直接执行的第一步**（一条 SQL 思路）：`SELECT station, date_trunc('month', time) m, COUNT(*) n_days, COUNT(tavg) n_tavg, AVG(tmin) a_tmin, AVG(tmax) a_tmax, SUM(prcp) p_sum FROM daily GROUP BY 1,2`，把 `n_tavg` 与 `n_days` 的比值作为每格可信度标签，凡 <70% 的站点-月不得进入跨站排名。\n\n## 推荐后续方向\n\n1. **验证 `tavg` 缺失机制的假设**（本报告第 2 条发现仅为描述）：需向数据提供方索取字段元数据或“站点-月上报状态表”，确认是设备检修、上报规则还是导出截断；在此之前所有 `tavg` 年均值只能标注“偏冷季口径”，不可当作真实年均温。\n2. **用全量数据核验主键唯一性与站点-月完整性**：本轮的 `(station,time)` 重复检测结果未取到（多语句只返回末条），建议单独跑一次 `GROUP BY station,time HAVING COUNT(*)>1`，并核对 `monthly` 究竟缺哪一个站（11 vs 12）。\n3. **气压/降水极值清洗规则落地**：对 `pres` 施加 870–1085 hPa 物理区间过滤后再统计；对 `prcp` 逐站做 IQR 离群检测（本轮只看了 >100 mm 的计数），确认 331 mm 这类值的记录方式（是否为日累计与事件累计混用）。\n4. **若确需“重复行为”类分析**：请补充网站访问/订单明细数据，本库只能作为**外部解释变量**（如把城市气温、降水接到业务日期上，做“天气是否影响复购间隔”的归因），这时的关联键是 `stations.city` + 日期，需先确认业务侧的城市口径与本库 12 城一致。\n5. **补齐站点覆盖缺口**：Sao Paulo 缺 144 天、New York 缺 79 天，若要做站点排名，建议仅用“2017-01-01 至 2018-12-31 且在两端都完整”的重叠窗口，或用 `n_days` 标准化而非直接累加。\n\n## 本轮探索的盲区\n\n- **未验证主键唯一性**：`(station, time)` 是否重复没有拿到结果（多语句查询只返回最后一条），因此“8516 行 = 站-日唯一记录”这一判断仅基于行数相加吻合，不是主键验证。\n- **`monthly` 只抽查了 Moscow 一个站的 12 个站-月**做日↔月等价性核对，其余 10 站未验证；月表缺失站点也未定位。\n- **缺失机制只能标为假设**：`snow`/`tsun`/`wdir` 的高缺失未做分布结构检验；`snow` 91% 缺失究竟是“无降雪记为 NULL”还是“不测量”，本库无元数据可判别，**不可默认为 0**。\n- **单点异常未追根**：87582 的 1392.1 hPa 只确认是单条离群，未回查该日的其他字段（如 wdir/wspd 是否同时异常）以判断是否整行损坏。\n- **样本代表性**：`daily` 全量 12 站 2 年，无抽样问题；但结论只能覆盖这 12 个城市、2017–2018 两年，不能外推到其他年份或其他城市，也无法回答任何与“用户/交易”相关的问题。"
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "G1",
+  "goal": "分析用户复购率",
+  "database": "weather.duckdb",
+  "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+  "started_at": "2026-11-28T20:28:10.620409+08:00",
+  "settings": {
+    "model": "deepseek-v4-flash",
+    "temperature": 0.1,
+    "max_rounds": 15
+  },
+  "source_sha256": {
+    "agent.py": "9ae50ec9c691fdd7af7788038ec7ecd8a77bbb527699bb70ae0d64d15e3907b2",
+    "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+    "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+    "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+    "trace.py": "d59623dab0675e9603d79f92e05533ab97de8e14718a1eb35db21afe46ca87e8",
+    "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+    "goal.py": "9b3a358eb98f7d658693a7c6e971cbfc80babc24da42b11bbf696cee5fa98472",
+    "prompts/goal_prompt.md": "d311d89115eca107df13284c4a253676b758053b163d4429f580152aa7ea3d75",
+    "evaluation/goal_acceptance/cases.json": "471775562a5921e95e1ea34d5bc3e9b412d75bafeb495e6585849f7e015e7481"
+  },
+  "command": [
+    "python",
+    "main.py",
+    "--goal",
+    "分析用户复购率"
+  ],
+  "key_present": true,
+  "status": "completed_unreviewed",
+  "scores": null,
+  "trace_files": [
+    "trace_20261128_202812.json",
+    "trace_20261128_202812.md"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 7.782,
+  "ended_at": "2026-11-28T20:28:18.398967+08:00"
+}

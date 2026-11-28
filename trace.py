@@ -78,10 +78,12 @@ class Tracer:
         lines = [f"# EDA 探索轨迹 {self.stamp}\n",
                  f"- 模型: {meta.get('model')}",
                  f"- temperature: {meta.get('temperature')}",
-                 f"- 工具调用轮数: {len(self.steps)}",
+                 f"- 模型/工具决策轮数: {meta.get('rounds_used')}",
+                 f"- 工具调用次数: {len(self.steps)}",
                  f"- 停止原因: {meta.get('stop_reason')}\n",
                  "## 逐步轨迹\n"]
-        for s in self.steps:
+        for step_id, s in enumerate(self.steps, 1):
+            lines.append(f'<a id="step-{step_id}"></a>\n')
             lines.append(f"### 第 {s['round']} 轮 — {s['tool_name']}")
             if s["thinking"]:
                 lines.append(f"\n**推理**：{s['thinking']}\n")

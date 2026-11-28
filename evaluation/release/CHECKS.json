@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-11-28T21:07:39.725786+08:00",
+  "offline_regression_tests": {
+    "passed": 6,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "existing_sql_reference_and_verifier": "passed without new model calls",
+  "acceptance_counts": {
+    "baseline": {
+      "passed": 0,
+      "total": 3
+    },
+    "retest": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "local_document_links_checked": 171,
+  "broken_local_links": [],
+  "bilingual_navigation": "pass",
+  "external_download_url": {
+    "url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "current_limitation": "HTTP 404 in this environment; no verified replacement; documented in both READMEs and protocol"
+  },
+  "remote_work_preserved": "LICENSE commit a6bb029ed1b3dbc3868952bd46ca8d8bbb30a2a1 fast-forwarded locally before release",
+  "new_live_model_runs": 0,
+  "diff_check": "pass"
+}

@@ -1,0 +1,11 @@
+{
+  "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+  "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+  "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+  "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+  "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+  "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+  "goal.py": null,
+  "prompts/goal_prompt.md": null,
+  "evaluation/goal_acceptance/cases.json": "471775562a5921e95e1ea34d5bc3e9b412d75bafeb495e6585849f7e015e7481"
+}

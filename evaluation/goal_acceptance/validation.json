@@ -1,0 +1,29 @@
+{
+  "unit_tests": {
+    "count": 6,
+    "result": "pass",
+    "log": "tests_log.txt"
+  },
+  "free_mode_prompt_unchanged": true,
+  "free_prompt_sha256": "754c664f2a40c1e8f1dbc49037c4075732496ee544121a96dce939d73c37693d",
+  "retest_source_matches_current": true,
+  "document_links_checked": 150,
+  "broken_links": [],
+  "external_links": [
+    "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
+  ],
+  "secret_matches_in_public_candidates": 0,
+  "git_diff_check": "pass",
+  "model_case_runs": {
+    "baseline": 3,
+    "retest": 3
+  },
+  "repetitions_per_case_per_version": 1,
+  "external_link_checks": [
+    {
+      "url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+      "http_status": 404,
+      "result": "failed"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "E0",
+  "goal": "",
+  "database": "olist.duckdb",
+  "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+  "started_at": "2026-11-28T19:49:35.159494+08:00",
+  "settings": {
+    "model": "deepseek-v4-flash",
+    "temperature": 0.1,
+    "max_rounds": 15
+  },
+  "source_sha256": {
+    "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+    "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+    "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+    "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+    "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+    "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+    "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+  },
+  "command": [
+    "python",
+    "main.py",
+    "--goal",
+    ""
+  ],
+  "key_present": true,
+  "status": "completed_unreviewed",
+  "scores": null,
+  "trace_files": [
+    "trace_20261128_194940.json",
+    "trace_20261128_194940.md"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 90.578,
+  "ended_at": "2026-11-28T19:51:05.787493+08:00"
+}

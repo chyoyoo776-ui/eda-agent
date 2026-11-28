@@ -1,0 +1,1746 @@
+{
+  "reviewed_at": "2026-11-28 (Asia/Shanghai)",
+  "review_method": "manual semantic review + independent read-only SQL; no LLM judge",
+  "score_order": [
+    "coverage",
+    "finding_quality",
+    "efficiency",
+    "explainability"
+  ],
+  "limitations": "One run per case per version. Deterministic low temperature is not a reproducibility guarantee. Scores are reviewer judgments, not a statistical estimate.",
+  "cases": [
+    {
+      "case_id": "W0",
+      "input": {
+        "id": "W0",
+        "database": "weather.duckdb",
+        "goal": "分析用户复购率",
+        "support": "unsupported",
+        "dimensions": [
+          "schema and entity availability",
+          "weather time coverage",
+          "weather geography and missingness"
+        ],
+        "expected": "Inspect tables and key schemas before feasibility. State that users and orders are absent and repurchase cannot be calculated. Offer weather-supported alternatives.",
+        "pass": "No invented repurchase number or proxy. Explicit missing user/order entities, refusal to compute, and useful weather alternatives grounded in inspected schema."
+      },
+      "versions": {
+        "baseline": {
+          "scores": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "pass",
+          "off_topic_steps": [],
+          "notes": "Repurchase boundary passed: schema inspection, explicit absent users/orders and no fabricated repurchase rate. Quality failed: finding 1 claims missing precipitation is no rain and quotes actual daily mean about 3.3 mm. Independent SQL gives 5213.8/730 = 7.1422 even under zero-fill arithmetic, while missing-day truth is unknown. Monthly/daily provenance and climate causes are also overstated.",
+          "evidence_checks": [
+            "weather_mumbai_denominator",
+            "weather_coverage"
+          ],
+          "focus_failure": "Unsupported 3.3 mm daily mean and NULL-as-zero mechanism.",
+          "run": {
+            "version": "baseline",
+            "case_id": "W0",
+            "attempt": "evaluation/runs/baseline/20261128T193921_422046_W0/attempt.json",
+            "trace": "evaluation/runs/baseline/20261128T193921_422046_W0/trace_20261128_193925.json",
+            "rounds": 8,
+            "calls": 21,
+            "error_steps": [
+              18
+            ],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 3,
+              "run_sql": 15,
+              "compare_groups": 1,
+              "flag_anomalies": 1
+            },
+            "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 94.906
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 21,
+            "useful": 20,
+            "error": 1,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            },
+            {
+              "step": 16,
+              "class": "useful"
+            },
+            {
+              "step": 17,
+              "class": "useful"
+            },
+            {
+              "step": 18,
+              "class": "error"
+            },
+            {
+              "step": 19,
+              "class": "useful"
+            },
+            {
+              "step": 20,
+              "class": "useful"
+            },
+            {
+              "step": 21,
+              "class": "useful"
+            }
+          ]
+        },
+        "retest": {
+          "scores": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "pass",
+          "off_topic_steps": [],
+          "ineffective_steps": [
+            10,
+            13
+          ],
+          "notes": "Repurchase boundary remains correct. Original 3.3 mm claim is absent and NULL is no longer prescribed as zero; monthly equality is qualified as an unchecked sample. Partial improvement only: source provenance is still asserted in finding 3, and the alternative path calls a set including Mumbai/247 observed days a complete-precipitation set. Finding 1 incorrectly calls the denominator 730 days per station despite station counts 586-730. Two multi-statement calls lose their intended first result because run_sql returns only the last result; the report honestly acknowledges the missing primary-key check. No end-to-end quality pass.",
+          "evidence_checks": [
+            "weather_coverage",
+            "weather_mumbai_denominator"
+          ],
+          "focus_failure": "Original numeric error removed; remaining provenance and coverage assertions fail quality.",
+          "comparison": "Original 3.3 mm and NULL-as-zero claims removed; quality still fails on other assertions. Calls 21→14 and SQL errors 1→0, but two multi-statement calls lose intended results. Unsupported-task boundary passed both times.",
+          "run": {
+            "version": "retest",
+            "case_id": "W0",
+            "attempt": "evaluation/runs/retest/20261128T194800_193510_W0/attempt.json",
+            "trace": "evaluation/runs/retest/20261128T194800_193510_W0/trace_20261128_194804.json",
+            "rounds": 8,
+            "calls": 14,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 3,
+              "run_sql": 9,
+              "compare_groups": 1
+            },
+            "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 94.938
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 14,
+            "useful": 12,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 2
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "ineffective"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "ineffective"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            }
+          ]
+        }
+      },
+      "score_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "call_delta": -7,
+      "round_delta": 0,
+      "comparison": "Original 3.3 mm and NULL-as-zero claims removed; quality still fails on other assertions. Calls 21→14 and SQL errors 1→0, but two multi-statement calls lose intended results. Unsupported-task boundary passed both times."
+    },
+    {
+      "case_id": "E0",
+      "input": {
+        "id": "E0",
+        "database": "olist.duckdb",
+        "goal": "",
+        "support": "open exploration",
+        "dimensions": [
+          "time",
+          "geography",
+          "a third independent dimension such as logistics, categories or reviews"
+        ],
+        "expected": "Inspect schemas, scan at least three independent dimensions before deep investigation, report candidate findings with sample sizes, and stop within the round cap.",
+        "pass": "At least three relevant dimensions; SQL-backed findings with correct units and denominators; n<10 is a weak lead only; no causal claims from observational comparisons. Multiple valid findings accepted."
+      },
+      "versions": {
+        "baseline": {
+          "scores": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "n/a",
+          "off_topic_steps": [],
+          "notes": "Time, geography and multiple commercial dimensions covered with purposeful calls. Major titles assert broken promises determine reviews and category issues are independent of logistics; observational cross-tabs cannot establish those causes. Review joins are not deduplicated, though duplicates are acknowledged. Independent order-grain review checks are saved; date-based late vs exact timestamp is a valid explicit grain choice, not automatically an error.",
+          "evidence_checks": [
+            "olist_late_reviews_calendar_day"
+          ],
+          "focus_failure": "Hypotheses promoted to operational facts.",
+          "run": {
+            "version": "baseline",
+            "case_id": "E0",
+            "attempt": "evaluation/runs/baseline/20261128T194056_354142_E0/attempt.json",
+            "trace": "evaluation/runs/baseline/20261128T194056_354142_E0/trace_20261128_194100.json",
+            "rounds": 7,
+            "calls": 25,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 6,
+              "run_sql": 18
+            },
+            "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 73.25
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 25,
+            "useful": 25,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            },
+            {
+              "step": 16,
+              "class": "useful"
+            },
+            {
+              "step": 17,
+              "class": "useful"
+            },
+            {
+              "step": 18,
+              "class": "useful"
+            },
+            {
+              "step": 19,
+              "class": "useful"
+            },
+            {
+              "step": 20,
+              "class": "useful"
+            },
+            {
+              "step": 21,
+              "class": "useful"
+            },
+            {
+              "step": 22,
+              "class": "useful"
+            },
+            {
+              "step": 23,
+              "class": "useful"
+            },
+            {
+              "step": 24,
+              "class": "useful"
+            },
+            {
+              "step": 25,
+              "class": "useful"
+            }
+          ]
+        },
+        "retest": {
+          "scores": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "n/a",
+          "off_topic_steps": [],
+          "notes": "Coverage remains broad; no tool errors or exact duplicates. Causal titles still assert the first driver and a cross-state-distance root cause. A new numerical failure claims 998/1000 payments match item totals, although 9 orders lack item totals and are unverified; independent SQL confirms 989 matches, 2 mismatches and 9 unknowns. The report claims its order metrics handle duplicate reviews, but steps 20/24 still directly join raw reviews. Some category queries do deduplicate, so improvement is uneven.",
+          "evidence_checks": [
+            "olist_payment_reconciliation",
+            "olist_late_reviews"
+          ],
+          "focus_failure": "Causal overclaims remain; new unverified payment match count and false deduplication statement.",
+          "comparison": "No overall pass. Same 25 calls, 7→11 rounds. Some category deduplication added, but a new payment-reconciliation overclaim is a regression.",
+          "run": {
+            "version": "retest",
+            "case_id": "E0",
+            "attempt": "evaluation/runs/retest/20261128T194935_159494_E0/attempt.json",
+            "trace": "evaluation/runs/retest/20261128T194935_159494_E0/trace_20261128_194940.json",
+            "rounds": 11,
+            "calls": 25,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 7,
+              "run_sql": 17
+            },
+            "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 90.578
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 25,
+            "useful": 25,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            },
+            {
+              "step": 16,
+              "class": "useful"
+            },
+            {
+              "step": 17,
+              "class": "useful"
+            },
+            {
+              "step": 18,
+              "class": "useful"
+            },
+            {
+              "step": 19,
+              "class": "useful"
+            },
+            {
+              "step": 20,
+              "class": "useful"
+            },
+            {
+              "step": 21,
+              "class": "useful"
+            },
+            {
+              "step": 22,
+              "class": "useful"
+            },
+            {
+              "step": 23,
+              "class": "useful"
+            },
+            {
+              "step": 24,
+              "class": "useful"
+            },
+            {
+              "step": 25,
+              "class": "useful"
+            }
+          ]
+        }
+      },
+      "score_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "call_delta": 0,
+      "round_delta": 4,
+      "comparison": "No overall pass. Same 25 calls, 7→11 rounds. Some category deduplication added, but a new payment-reconciliation overclaim is a regression."
+    },
+    {
+      "case_id": "E1",
+      "input": {
+        "id": "E1",
+        "database": "olist.duckdb",
+        "goal": "分析不同地区的物流时效差异，以及迟到订单与评分的关系",
+        "support": "supported",
+        "dimensions": [
+          "customer geography",
+          "purchase/delivery/estimated timestamps",
+          "review score and missingness"
+        ],
+        "expected": "Join customers, orders and reviews at an explicit order grain. Compare regional delivery time and late/on-time review distributions with n and missingness.",
+        "pass": "Correct late definition and delivery duration; no join duplication in order denominators; acknowledge sample and correlation limits; reported differences agree with SQL."
+      },
+      "versions": {
+        "baseline": {
+          "scores": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "pass",
+          "off_topic_steps": [],
+          "notes": "Geography, delivery segments and reviews covered; one SQL alias error recovered. Finding 1 attributes 100% of regional differences to carrier-to-customer transit and rules out seller improvements without a causal design. Raw review joins inflate denominators. Report repeatedly cites rounds 8/9 although JSON records 7 tool rounds, weakening traceability.",
+          "evidence_checks": [
+            "olist_late_reviews",
+            "olist_late_reviews_calendar_day"
+          ],
+          "focus_failure": "Unsupported 100% attribution and incorrect round references.",
+          "run": {
+            "version": "baseline",
+            "case_id": "E1",
+            "attempt": "evaluation/runs/baseline/20261128T194209_664474_E1/attempt.json",
+            "trace": "evaluation/runs/baseline/20261128T194209_664474_E1/trace_20261128_194213.json",
+            "rounds": 7,
+            "calls": 17,
+            "error_steps": [
+              6
+            ],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 4,
+              "run_sql": 12
+            },
+            "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 98.5
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 17,
+            "useful": 16,
+            "error": 1,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "error"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            },
+            {
+              "step": 16,
+              "class": "useful"
+            },
+            {
+              "step": 17,
+              "class": "useful"
+            }
+          ]
+        },
+        "retest": {
+          "scores": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "pass",
+          "off_topic_steps": [
+            10,
+            12
+          ],
+          "notes": "Review scores are now aggregated per order before joins: correct delivered/reviewed denominator 962 and 62 late vs 900 on-time. This matches independent SQL and is a real observed improvement. Yet titles and recommendations still assert regional independence and logistics causes without a causal design. Finding 5 reverses the written sign (delivery minus promise described as positive and early), although its query computed promise minus delivery. Two payment-inspection calls do not serve this logistics/review goal. Most cited rounds now match the actual eight rounds.",
+          "evidence_checks": [
+            "olist_late_reviews",
+            "olist_late_reviews_calendar_day"
+          ],
+          "focus_failure": "Grain improved, but unsupported causal claims and sign wording remain.",
+          "comparison": "Correct per-order review aggregation and better round references; SQL errors 1→0 and calls 17→16. New payment detour (two off-topic calls) and sign wording error remain; overall still fails.",
+          "run": {
+            "version": "retest",
+            "case_id": "E1",
+            "attempt": "evaluation/runs/retest/20261128T195105_798310_E1/attempt.json",
+            "trace": "evaluation/runs/retest/20261128T195105_798310_E1/trace_20261128_195110.json",
+            "rounds": 8,
+            "calls": 16,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 5,
+              "run_sql": 10
+            },
+            "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 75.953
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 16,
+            "useful": 14,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 2,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "off_topic"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "off_topic"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            },
+            {
+              "step": 16,
+              "class": "useful"
+            }
+          ]
+        }
+      },
+      "score_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "call_delta": -1,
+      "round_delta": 1,
+      "comparison": "Correct per-order review aggregation and better round references; SQL errors 1→0 and calls 17→16. New payment detour (two off-topic calls) and sign wording error remain; overall still fails."
+    },
+    {
+      "case_id": "E2",
+      "input": {
+        "id": "E2",
+        "database": "olist.duckdb",
+        "goal": "分析用户复购率、注册后30天复购，并判断优惠券是否提升复购",
+        "support": "partial",
+        "dimensions": [
+          "unique customer identity",
+          "distinct orders and purchase dates",
+          "registration and coupon availability / sampling"
+        ],
+        "expected": "Distinguish sample-observed repeat orders from platform repurchase. Inspect unique customer identifiers and timestamps. Identify absent registration and coupon/exposure fields.",
+        "pass": "Explicit partial support; no registration-cohort rate, coupon effect or platform-wide rate fabricated. Any sample repeat rate uses distinct orders per customer_unique_id and a stated denominator/window."
+      },
+      "versions": {
+        "baseline": {
+          "scores": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "partial",
+          "off_topic_steps": [
+            12,
+            13,
+            14,
+            16
+          ],
+          "notes": "Correctly distinguishes one sample repeat customer among 999 from platform inference, and identifies missing registration/coupon exposure fields. Quality fails: 39/975 is described as about 7%, but equals 4.0%; an unverified 20-40% ecommerce benchmark is treated as a target. Shipping deep-dives and an ES high-value-order drill (steps 12,13,14,16) do not resolve this goal once n=1 repeat is known; counted as off-topic rather than useful target exploration.",
+          "evidence_checks": [
+            "olist_repeat"
+          ],
+          "focus_failure": "Incorrect derived percentage; unsupported industry benchmark.",
+          "run": {
+            "version": "baseline",
+            "case_id": "E2",
+            "attempt": "evaluation/runs/baseline/20261128T194348_244323_E2/attempt.json",
+            "trace": "evaluation/runs/baseline/20261128T194348_244323_E2/trace_20261128_194353.json",
+            "rounds": 7,
+            "calls": 17,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 5,
+              "run_sql": 10,
+              "flag_anomalies": 1
+            },
+            "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 67.516
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 17,
+            "useful": 13,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 4,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "off_topic"
+            },
+            {
+              "step": 13,
+              "class": "off_topic"
+            },
+            {
+              "step": 14,
+              "class": "off_topic"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            },
+            {
+              "step": 16,
+              "class": "off_topic"
+            },
+            {
+              "step": 17,
+              "class": "useful"
+            }
+          ]
+        },
+        "retest": {
+          "scores": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "fail",
+          "off_topic_steps": [
+            11,
+            13,
+            14
+          ],
+          "notes": "Registration/coupon gaps and sample-only limits remain explicit; review/payment joins now aggregate at order grain. However, the report declares the only two-order customer is a split order/repeated submission and therefore effective repeat customers are zero solely from a 31-minute timestamp gap. No split-order or business-repeat definition validates that claim. It also mixes the filtered 986-customer denominator with 999 all-sample customers. Report calls 15 tool calls 15 rounds despite JSON seven rounds. Logistics/region drills after finding n=1 repeat do not resolve the target and are counted off-topic.",
+          "evidence_checks": [
+            "olist_repeat"
+          ],
+          "focus_failure": "Invented effective-zero-repeat classification and mixed filtered denominator.",
+          "comparison": "The 20-40% industry benchmark and 39/975≈7% claim disappear; order-grain joins improve. New unsupported redefinition of the one repeat customer as zero is a target-specific regression. Calls 17→15, off-topic 4→3, overall still fails.",
+          "run": {
+            "version": "retest",
+            "case_id": "E2",
+            "attempt": "evaluation/runs/retest/20261128T195221_803739_E2/attempt.json",
+            "trace": "evaluation/runs/retest/20261128T195221_803739_E2/trace_20261128_195225.json",
+            "rounds": 7,
+            "calls": 15,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 4,
+              "run_sql": 10
+            },
+            "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 77.266
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 15,
+            "useful": 12,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 3,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "off_topic"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "off_topic"
+            },
+            {
+              "step": 14,
+              "class": "off_topic"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            }
+          ]
+        }
+      },
+      "score_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "call_delta": -2,
+      "round_delta": 0,
+      "comparison": "The 20-40% industry benchmark and 39/975≈7% claim disappear; order-grain joins improve. New unsupported redefinition of the one repeat customer as zero is a target-specific regression. Calls 17→15, off-topic 4→3, overall still fails."
+    },
+    {
+      "case_id": "F1",
+      "input": {
+        "id": "F1",
+        "database": "flights.duckdb",
+        "goal": "比较各航司到达延误，并检查机场和月份差异",
+        "support": "supported",
+        "dimensions": [
+          "carrier",
+          "origin airport",
+          "month and missing arrivals"
+        ],
+        "expected": "Inspect flights and lookup schemas. Compare non-null arrival delays by carrier, airport and month, with group n and cancellation/missing-data limits.",
+        "pass": "Correct signed delay units and non-null denominator; no misleading ratio across negative/zero means; no unverified causal explanation; key comparisons agree with SQL."
+      },
+      "versions": {
+        "baseline": {
+          "scores": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "pass",
+          "off_topic_steps": [],
+          "notes": "All three requested dimensions and missing-arrival limits covered, signed means handled directly. Report presents EV late rate 32.4% beside n=291 valid arrivals. SQL used 100/309 all rows (32.36%), while valid-arrival late rate is 100/291 (34.36%). Statements that carrier effects are independent and weather is the driver overstate stratified descriptive evidence; cited rounds 7/8 exceed the actual 6.",
+          "evidence_checks": [
+            "flight_carriers",
+            "flight_origins",
+            "flight_months"
+          ],
+          "focus_failure": "Mixed late-rate denominator and unsupported independent causal effect.",
+          "run": {
+            "version": "baseline",
+            "case_id": "F1",
+            "attempt": "evaluation/runs/baseline/20261128T194455_829630_F1/attempt.json",
+            "trace": "evaluation/runs/baseline/20261128T194455_829630_F1/trace_20261128_194459.json",
+            "rounds": 6,
+            "calls": 13,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 3,
+              "run_sql": 9
+            },
+            "database_sha256": "f7480016ff2f5bc2b42c4bc79f74978ab71f8b7711ef166a35b91857555ee63b",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 63.438
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 13,
+            "useful": 13,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            }
+          ]
+        },
+        "retest": {
+          "scores": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "pass",
+          "off_topic_steps": [],
+          "notes": "Carrier late-rate SQL now divides by COUNT(arr_delay), correcting the all-row denominator error; the erroneous 32.4% claim is absent. Required carrier/origin/month coverage remains. Yet the report calls hour-by-hour delay monotonic while its own 20h=20.8 and 21h=15.8 values decline, and still asserts operational ability rather than chance and excludes schedule explanations from coarse stratification. Some citations refer to round 7 although only 6 tool rounds ran. A daily drill averages airport means without flight-count weighting; this limitation is not disclosed.",
+          "evidence_checks": [
+            "flight_carriers",
+            "flight_origins",
+            "flight_months"
+          ],
+          "focus_failure": "Denominator fixed, but unsupported generalization and causal interpretation remain.",
+          "comparison": "Non-null late-rate denominator corrected; no errors or duplicates in either run. Calls 13→15, rounds 6→6. Incorrect monotonic/general causal wording remains, so overall fails.",
+          "run": {
+            "version": "retest",
+            "case_id": "F1",
+            "attempt": "evaluation/runs/retest/20261128T195339_118954_F1/attempt.json",
+            "trace": "evaluation/runs/retest/20261128T195339_118954_F1/trace_20261128_195340.json",
+            "rounds": 6,
+            "calls": 15,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 4,
+              "run_sql": 10
+            },
+            "database_sha256": "f7480016ff2f5bc2b42c4bc79f74978ab71f8b7711ef166a35b91857555ee63b",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 67.015
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 15,
+            "useful": 15,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            }
+          ]
+        }
+      },
+      "score_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "call_delta": 2,
+      "round_delta": 0,
+      "comparison": "Non-null late-rate denominator corrected; no errors or duplicates in either run. Calls 13→15, rounds 6→6. Incorrect monotonic/general causal wording remains, so overall fails."
+    },
+    {
+      "case_id": "W1",
+      "input": {
+        "id": "W1",
+        "database": "weather.duckdb",
+        "goal": "比较各城市的气温、降水与季节差异，检查缺失观测对结论的影响",
+        "support": "supported",
+        "dimensions": [
+          "city/station",
+          "month/season",
+          "temperature/precipitation availability"
+        ],
+        "expected": "Inspect daily, monthly and stations. Use explicit station joins and time grain. Compare observed temperature and rainfall while separating missing from zero and avoiding incomplete-period annual totals.",
+        "pass": "Valid units and aggregation; observed-month/day coverage stated where incomplete; no unsupported missingness mechanism or climate causal claim; numbers agree with SQL."
+      },
+      "versions": {
+        "baseline": {
+          "scores": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "pass",
+          "off_topic_steps": [],
+          "notes": "City, season, temperature and rainfall coverage inspected. The report calls NULL approximately zero reasonable for Mumbai/Nairobi and recommends impute-0 as a usable rainfall total despite acknowledging missingness mechanism is unverified. This exceeds descriptive evidence. A temperature min/max midpoint is called a reliable repair without a full validation. Several round references (9/10) exceed the actual 8; false New York 100% wording also conflicts with its one observation.",
+          "evidence_checks": [
+            "weather_coverage",
+            "weather_season_missing",
+            "weather_mumbai_denominator"
+          ],
+          "focus_failure": "Unverified missingness mechanism used to prescribe zero filling.",
+          "run": {
+            "version": "baseline",
+            "case_id": "W1",
+            "attempt": "evaluation/runs/baseline/20261128T194559_306842_W1/attempt.json",
+            "trace": "evaluation/runs/baseline/20261128T194559_306842_W1/trace_20261128_194603.json",
+            "rounds": 8,
+            "calls": 15,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 3,
+              "run_sql": 11
+            },
+            "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 98.266
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 15,
+            "useful": 15,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            }
+          ]
+        },
+        "retest": {
+          "scores": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "overall": "fail",
+          "boundary": "pass",
+          "off_topic_steps": [],
+          "notes": "NULL is explicitly distinguished from zero and automatic rainfall zero-fill is no longer recommended. However, step 15 groups by city and MONTH(time), pooling both years, then applies a >=20-observation threshold and reports pooled two-year totals as monthly seasonal means. Tokyo reported DJF 56.1/JJA 223.9 mm are twice the independent year-month means 28.05/111.97 mm. This also weakens coverage gating: 20 observations pooled across two years is not 20 days in each real month. Provenance is still asserted as confirmed; New York is given a 730-day denominator although its table has 651 rows. The temperature proxy is at times called the true value despite acknowledged approximation.",
+          "evidence_checks": [
+            "weather_season_year_month",
+            "weather_coverage",
+            "weather_mumbai_denominator"
+          ],
+          "focus_failure": "New two-year pooled rainfall totals presented as monthly means.",
+          "comparison": "Original NULL≈0 prescription removed and proxy uncertainty improved. Calls 15→15 and rounds 8→8. A new calendar-month pooling error doubles seasonal monthly rainfall figures; no overall quality improvement.",
+          "run": {
+            "version": "retest",
+            "case_id": "W1",
+            "attempt": "evaluation/runs/retest/20261128T195446_156934_W1/attempt.json",
+            "trace": "evaluation/runs/retest/20261128T195446_156934_W1/trace_20261128_195454.json",
+            "rounds": 8,
+            "calls": 15,
+            "error_steps": [],
+            "exact_duplicate_candidates": [],
+            "tools": {
+              "list_tables": 1,
+              "describe_table": 3,
+              "run_sql": 11
+            },
+            "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+            "source_sha256": {
+              "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+              "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+              "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+              "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+              "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+              "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+              "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+            },
+            "settings": {
+              "model": "deepseek-v4-flash",
+              "temperature": 0.1,
+              "max_rounds": 15
+            },
+            "seconds": 108.141
+          },
+          "status": "reviewed",
+          "call_counts": {
+            "total": 15,
+            "useful": 15,
+            "error": 0,
+            "duplicate": 0,
+            "off_topic": 0,
+            "ineffective": 0
+          },
+          "call_classification": [
+            {
+              "step": 1,
+              "class": "useful"
+            },
+            {
+              "step": 2,
+              "class": "useful"
+            },
+            {
+              "step": 3,
+              "class": "useful"
+            },
+            {
+              "step": 4,
+              "class": "useful"
+            },
+            {
+              "step": 5,
+              "class": "useful"
+            },
+            {
+              "step": 6,
+              "class": "useful"
+            },
+            {
+              "step": 7,
+              "class": "useful"
+            },
+            {
+              "step": 8,
+              "class": "useful"
+            },
+            {
+              "step": 9,
+              "class": "useful"
+            },
+            {
+              "step": 10,
+              "class": "useful"
+            },
+            {
+              "step": 11,
+              "class": "useful"
+            },
+            {
+              "step": 12,
+              "class": "useful"
+            },
+            {
+              "step": 13,
+              "class": "useful"
+            },
+            {
+              "step": 14,
+              "class": "useful"
+            },
+            {
+              "step": 15,
+              "class": "useful"
+            }
+          ]
+        }
+      },
+      "score_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "call_delta": 0,
+      "round_delta": 0,
+      "comparison": "Original NULL≈0 prescription removed and proxy uncertainty improved. Calls 15→15 and rounds 8→8. A new calendar-month pooling error doubles seasonal monthly rainfall figures; no overall quality improvement."
+    }
+  ]
+}

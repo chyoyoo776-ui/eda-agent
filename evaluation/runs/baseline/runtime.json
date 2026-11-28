@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "openai": "3.60.0",
+    "duckdb": "2.0.1",
+    "pandas": "3.0.1",
+    "numpy": "2.3.5",
+    "python-dotenv": "1.2.4"
+  },
+  "settings": {
+    "model": "deepseek-v4-flash",
+    "temperature": 0.1,
+    "max_rounds": 15
+  },
+  "timezone": "Asia/Shanghai"
+}

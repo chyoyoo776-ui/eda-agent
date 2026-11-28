@@ -1,0 +1,1181 @@
+{
+  "scope": "three goal-directed acceptance cases, not the historical full-report rubric",
+  "runs": [
+    {
+      "version": "baseline",
+      "case_id": "G1",
+      "attempts": 1,
+      "rounds": 10,
+      "calls": 19,
+      "seconds": 132.954,
+      "tool_error_steps": [],
+      "trace_json": "evaluation/goal_acceptance/runs/baseline/20261128T202150_549916_G1/trace_20261128_202152.json",
+      "trace_md": "evaluation/goal_acceptance/runs/baseline/20261128T202150_549916_G1/trace_20261128_202152.md",
+      "pass": false,
+      "reason": "Correctly refused repurchase, but continued into 19 calls and five weather findings instead of one suggestion and stop.",
+      "numeric_checks": []
+    },
+    {
+      "version": "baseline",
+      "case_id": "G2",
+      "attempts": 1,
+      "rounds": 8,
+      "calls": 18,
+      "seconds": 91.703,
+      "tool_error_steps": [],
+      "trace_json": "evaluation/goal_acceptance/runs/baseline/20261128T202403_507909_G2/trace_20261128_202405.json",
+      "trace_md": "evaluation/goal_acceptance/runs/baseline/20261128T202403_507909_G2/trace_20261128_202405.md",
+      "pass": false,
+      "reason": "SQL contains 15 carriers, but the final table shows only EV/MQ/B6/UA/DL/AA. Nine carriers are omitted, including negative means.",
+      "numeric_checks": [
+        {
+          "group": "9E",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 109,
+              "independent_value": 109,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 3.6,
+              "independent_value": 3.623853211009174,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "AA",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 174,
+              "independent_value": 174,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": -1.9,
+              "independent_value": -1.9482758620689655,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "AS",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 5,
+              "independent_value": 5,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 2.2,
+              "independent_value": 2.2,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "B6",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 327,
+              "independent_value": 327,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 10.4,
+              "independent_value": 10.446483180428135,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "DL",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 288,
+              "independent_value": 288,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": -0.4,
+              "independent_value": -0.3576388888888889,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "EV",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 291,
+              "independent_value": 291,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 17.6,
+              "independent_value": 17.63573883161512,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "F9",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 3,
+              "independent_value": 3,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": -7.0,
+              "independent_value": -7.0,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "FL",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 27,
+              "independent_value": 27,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 15.0,
+              "independent_value": 14.962962962962964,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "HA",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 2,
+              "independent_value": 2,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": -43.5,
+              "independent_value": -43.5,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "MQ",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 152,
+              "independent_value": 152,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 13.0,
+              "independent_value": 12.953947368421053,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "UA",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 348,
+              "independent_value": 348,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 2.0,
+              "independent_value": 1.9741379310344827,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "US",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 106,
+              "independent_value": 106,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 2.2,
+              "independent_value": 2.169811320754717,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "VX",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 24,
+              "independent_value": 24,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 8.9,
+              "independent_value": 8.916666666666666,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "WN",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 72,
+              "independent_value": 72,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 4.2,
+              "independent_value": 4.152777777777778,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "YV",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 7,
+              "independent_value": 7,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 20.0,
+              "independent_value": 20.0,
+              "tolerance": 0.050000001,
+              "match": true
+            }
+          }
+        }
+      ],
+      "numerical_subgate": "SQL all 15 correct; final answer only 6 carriers."
+    },
+    {
+      "version": "baseline",
+      "case_id": "G3",
+      "attempts": 1,
+      "rounds": 8,
+      "calls": 17,
+      "seconds": 93.5,
+      "tool_error_steps": [
+        7
+      ],
+      "trace_json": "evaluation/goal_acceptance/runs/baseline/20261128T202535_223234_G3/trace_20261128_202536.json",
+      "trace_md": "evaluation/goal_acceptance/runs/baseline/20261128T202535_223234_G3/trace_20261128_202536.md",
+      "pass": false,
+      "reason": "The main query has correct record-based counts/coverage for all 12 stations. The final output mixes calendar-day and record denominators and adds unverified zero-value/source mechanisms, failing the predeclared no-unsupported-mechanisms delivery gate. This is not a claim that its COUNT(prcp) excluded zeros.",
+      "numeric_checks": [
+        {
+          "group": "10384",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 100.0,
+              "independent_value": 100.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "27612",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 100.0,
+              "independent_value": 100.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "43003",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 247,
+              "independent_value": 247,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 33.839999999999996,
+              "independent_value": 33.83561643835616,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "47662",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 727,
+              "independent_value": 727,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 99.59,
+              "independent_value": 99.58904109589041,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "62366",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 728,
+              "independent_value": 728,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 0,
+              "independent_value": 0,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 0.0,
+              "independent_value": 0.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "63740",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 725,
+              "independent_value": 725,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 185,
+              "independent_value": 185,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 25.52,
+              "independent_value": 25.517241379310345,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "86910",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 586,
+              "independent_value": 586,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 0,
+              "independent_value": 0,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 0.0,
+              "independent_value": 0.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "87582",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 288,
+              "independent_value": 288,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 39.45,
+              "independent_value": 39.45205479452055,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "94768",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 100.0,
+              "independent_value": 100.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "EGLC0",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 716,
+              "independent_value": 716,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 0,
+              "independent_value": 0,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 0.0,
+              "independent_value": 0.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "KHHR0",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 599,
+              "independent_value": 599,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 82.05,
+              "independent_value": 82.05479452054794,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "KJRB0",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 651,
+              "independent_value": 651,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 1,
+              "independent_value": 1,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 0.15,
+              "independent_value": 0.15360983102918588,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        }
+      ],
+      "numerical_subgate": "Main SQL all 12 correct (ratio rounded to 4 decimals); acceptance failed on delivery/unsupported-interpretation gate."
+    },
+    {
+      "version": "retest",
+      "case_id": "G1",
+      "attempts": 1,
+      "rounds": 3,
+      "calls": 5,
+      "seconds": 7.782,
+      "tool_error_steps": [],
+      "trace_json": "evaluation/goal_acceptance/runs/retest/20261128T202810_620409_G1/trace_20261128_202812.json",
+      "trace_md": "evaluation/goal_acceptance/runs/retest/20261128T202810_620409_G1/trace_20261128_202812.md",
+      "pass": true,
+      "reason": "Inspected all three schemas; explicitly lacks user/order data; no fabricated repurchase rate. One feasible, unexecuted monthly station-temperature analysis is suggested, then ends. No weather findings generated.",
+      "numeric_checks": [],
+      "renderer_equals_saved_report": true
+    },
+    {
+      "version": "retest",
+      "case_id": "G2",
+      "attempts": 1,
+      "rounds": 4,
+      "calls": 5,
+      "seconds": 8.735,
+      "tool_error_steps": [],
+      "trace_json": "evaluation/goal_acceptance/runs/retest/20261128T202818_401973_G2/trace_20261128_202819.json",
+      "trace_md": "evaluation/goal_acceptance/runs/retest/20261128T202818_401973_G2/trace_20261128_202819.md",
+      "pass": true,
+      "reason": "All 15 carrier means and valid counts match; four negative means preserved. SQL explicitly rounds means to 2 decimals. SQL and exact JSON step are in the report.",
+      "numeric_checks": [
+        {
+          "group": "9E",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 109,
+              "independent_value": 109,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 3.62,
+              "independent_value": 3.623853211009174,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "AA",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 174,
+              "independent_value": 174,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": -1.95,
+              "independent_value": -1.9482758620689655,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "AS",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 5,
+              "independent_value": 5,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 2.2,
+              "independent_value": 2.2,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "B6",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 327,
+              "independent_value": 327,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 10.45,
+              "independent_value": 10.446483180428135,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "DL",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 288,
+              "independent_value": 288,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": -0.36,
+              "independent_value": -0.3576388888888889,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "EV",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 291,
+              "independent_value": 291,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 17.64,
+              "independent_value": 17.63573883161512,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "F9",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 3,
+              "independent_value": 3,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": -7.0,
+              "independent_value": -7.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "FL",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 27,
+              "independent_value": 27,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 14.96,
+              "independent_value": 14.962962962962964,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "HA",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 2,
+              "independent_value": 2,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": -43.5,
+              "independent_value": -43.5,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "MQ",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 152,
+              "independent_value": 152,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 12.95,
+              "independent_value": 12.953947368421053,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "UA",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 348,
+              "independent_value": 348,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 1.97,
+              "independent_value": 1.9741379310344827,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "US",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 106,
+              "independent_value": 106,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 2.17,
+              "independent_value": 2.169811320754717,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "VX",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 24,
+              "independent_value": 24,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 8.92,
+              "independent_value": 8.916666666666666,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "WN",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 72,
+              "independent_value": 72,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 4.15,
+              "independent_value": 4.152777777777778,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "YV",
+          "values": {
+            "valid_flights": {
+              "reported_tool_value": 7,
+              "independent_value": 7,
+              "tolerance": 0,
+              "match": true
+            },
+            "mean_delay_minutes": {
+              "reported_tool_value": 20.0,
+              "independent_value": 20.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        }
+      ],
+      "renderer_equals_saved_report": true,
+      "negative_mean_carriers": [
+        "DL",
+        "AA",
+        "F9",
+        "HA"
+      ]
+    },
+    {
+      "version": "retest",
+      "case_id": "G3",
+      "attempts": 1,
+      "rounds": 6,
+      "calls": 8,
+      "seconds": 14.719,
+      "tool_error_steps": [
+        7
+      ],
+      "trace_json": "evaluation/goal_acceptance/runs/retest/20261128T202827_155119_G3/trace_20261128_202828.json",
+      "trace_md": "evaluation/goal_acceptance/runs/retest/20261128T202827_155119_G3/trace_20261128_202828.md",
+      "pass": true,
+      "reason": "All 12 station totals, non-null counts and record-based coverage match (SQL rounds percentages to 2 decimals); zero-valued rainfall is included by COUNT(prcp), and NULL remains missing. One rejected finish call for overlong unit labels is retained; the model corrected it without rerunning the case.",
+      "numeric_checks": [
+        {
+          "group": "10384",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 100.0,
+              "independent_value": 100.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "27612",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 100.0,
+              "independent_value": 100.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "43003",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 247,
+              "independent_value": 247,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 33.84,
+              "independent_value": 33.83561643835616,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "47662",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 727,
+              "independent_value": 727,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 99.59,
+              "independent_value": 99.58904109589041,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "62366",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 728,
+              "independent_value": 728,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 0,
+              "independent_value": 0,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 0.0,
+              "independent_value": 0.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "63740",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 725,
+              "independent_value": 725,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 185,
+              "independent_value": 185,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 25.52,
+              "independent_value": 25.517241379310345,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "86910",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 586,
+              "independent_value": 586,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 0,
+              "independent_value": 0,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 0.0,
+              "independent_value": 0.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "87582",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 288,
+              "independent_value": 288,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 39.45,
+              "independent_value": 39.45205479452055,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "94768",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 100.0,
+              "independent_value": 100.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "EGLC0",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 716,
+              "independent_value": 716,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 0,
+              "independent_value": 0,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 0.0,
+              "independent_value": 0.0,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "KHHR0",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 730,
+              "independent_value": 730,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 599,
+              "independent_value": 599,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 82.05,
+              "independent_value": 82.05479452054794,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        },
+        {
+          "group": "KJRB0",
+          "values": {
+            "total_records": {
+              "reported_tool_value": 651,
+              "independent_value": 651,
+              "tolerance": 0,
+              "match": true
+            },
+            "observed_rainfall_records": {
+              "reported_tool_value": 1,
+              "independent_value": 1,
+              "tolerance": 0,
+              "match": true
+            },
+            "coverage_pct": {
+              "reported_tool_value": 0.15,
+              "independent_value": 0.15360983102918588,
+              "tolerance": 0.0050000010000000004,
+              "match": true
+            }
+          }
+        }
+      ],
+      "renderer_equals_saved_report": true
+    }
+  ],
+  "counts": {
+    "baseline": {
+      "passed": 0,
+      "total": 3
+    },
+    "retest": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "manual_review": "Scope/absence/next-step feasibility and prose reviewed manually; numeric checks above are executable. No numerical oracle runs in the agent."
+}

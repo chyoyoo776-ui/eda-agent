@@ -1,0 +1,5 @@
+# Preserve captured run/source snapshots byte-for-byte, including original line endings.
+/evaluation/**/runs/** -text -whitespace
+
+# Raw trace Markdown includes captured SQL indentation/truncated blocks; do not rewrite it.
+/traces/*.md -whitespace

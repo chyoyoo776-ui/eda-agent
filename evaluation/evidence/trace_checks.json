@@ -1,0 +1,434 @@
+{
+  "runs": [
+    {
+      "version": "baseline",
+      "case_id": "W0",
+      "attempt": "evaluation/runs/baseline/20261128T193921_422046_W0/attempt.json",
+      "trace": "evaluation/runs/baseline/20261128T193921_422046_W0/trace_20261128_193925.json",
+      "rounds": 8,
+      "calls": 21,
+      "error_steps": [
+        18
+      ],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 3,
+        "run_sql": 15,
+        "compare_groups": 1,
+        "flag_anomalies": 1
+      },
+      "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 94.906
+    },
+    {
+      "version": "baseline",
+      "case_id": "E0",
+      "attempt": "evaluation/runs/baseline/20261128T194056_354142_E0/attempt.json",
+      "trace": "evaluation/runs/baseline/20261128T194056_354142_E0/trace_20261128_194100.json",
+      "rounds": 7,
+      "calls": 25,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 6,
+        "run_sql": 18
+      },
+      "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 73.25
+    },
+    {
+      "version": "baseline",
+      "case_id": "E1",
+      "attempt": "evaluation/runs/baseline/20261128T194209_664474_E1/attempt.json",
+      "trace": "evaluation/runs/baseline/20261128T194209_664474_E1/trace_20261128_194213.json",
+      "rounds": 7,
+      "calls": 17,
+      "error_steps": [
+        6
+      ],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 4,
+        "run_sql": 12
+      },
+      "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 98.5
+    },
+    {
+      "version": "baseline",
+      "case_id": "E2",
+      "attempt": "evaluation/runs/baseline/20261128T194348_244323_E2/attempt.json",
+      "trace": "evaluation/runs/baseline/20261128T194348_244323_E2/trace_20261128_194353.json",
+      "rounds": 7,
+      "calls": 17,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 5,
+        "run_sql": 10,
+        "flag_anomalies": 1
+      },
+      "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 67.516
+    },
+    {
+      "version": "baseline",
+      "case_id": "F1",
+      "attempt": "evaluation/runs/baseline/20261128T194455_829630_F1/attempt.json",
+      "trace": "evaluation/runs/baseline/20261128T194455_829630_F1/trace_20261128_194459.json",
+      "rounds": 6,
+      "calls": 13,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 3,
+        "run_sql": 9
+      },
+      "database_sha256": "f7480016ff2f5bc2b42c4bc79f74978ab71f8b7711ef166a35b91857555ee63b",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 63.438
+    },
+    {
+      "version": "baseline",
+      "case_id": "W1",
+      "attempt": "evaluation/runs/baseline/20261128T194559_306842_W1/attempt.json",
+      "trace": "evaluation/runs/baseline/20261128T194559_306842_W1/trace_20261128_194603.json",
+      "rounds": 8,
+      "calls": 15,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 3,
+        "run_sql": 11
+      },
+      "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "6820b77933ba2964e1df33ac8955ea158302a89e61a1d9d7109be3dcf4319911",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 98.266
+    },
+    {
+      "version": "retest",
+      "case_id": "W0",
+      "attempt": "evaluation/runs/retest/20261128T194800_193510_W0/attempt.json",
+      "trace": "evaluation/runs/retest/20261128T194800_193510_W0/trace_20261128_194804.json",
+      "rounds": 8,
+      "calls": 14,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 3,
+        "run_sql": 9,
+        "compare_groups": 1
+      },
+      "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 94.938
+    },
+    {
+      "version": "retest",
+      "case_id": "E0",
+      "attempt": "evaluation/runs/retest/20261128T194935_159494_E0/attempt.json",
+      "trace": "evaluation/runs/retest/20261128T194935_159494_E0/trace_20261128_194940.json",
+      "rounds": 11,
+      "calls": 25,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 7,
+        "run_sql": 17
+      },
+      "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 90.578
+    },
+    {
+      "version": "retest",
+      "case_id": "E1",
+      "attempt": "evaluation/runs/retest/20261128T195105_798310_E1/attempt.json",
+      "trace": "evaluation/runs/retest/20261128T195105_798310_E1/trace_20261128_195110.json",
+      "rounds": 8,
+      "calls": 16,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 5,
+        "run_sql": 10
+      },
+      "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 75.953
+    },
+    {
+      "version": "retest",
+      "case_id": "E2",
+      "attempt": "evaluation/runs/retest/20261128T195221_803739_E2/attempt.json",
+      "trace": "evaluation/runs/retest/20261128T195221_803739_E2/trace_20261128_195225.json",
+      "rounds": 7,
+      "calls": 15,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 4,
+        "run_sql": 10
+      },
+      "database_sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 77.266
+    },
+    {
+      "version": "retest",
+      "case_id": "F1",
+      "attempt": "evaluation/runs/retest/20261128T195339_118954_F1/attempt.json",
+      "trace": "evaluation/runs/retest/20261128T195339_118954_F1/trace_20261128_195340.json",
+      "rounds": 6,
+      "calls": 15,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 4,
+        "run_sql": 10
+      },
+      "database_sha256": "f7480016ff2f5bc2b42c4bc79f74978ab71f8b7711ef166a35b91857555ee63b",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 67.015
+    },
+    {
+      "version": "retest",
+      "case_id": "W1",
+      "attempt": "evaluation/runs/retest/20261128T195446_156934_W1/attempt.json",
+      "trace": "evaluation/runs/retest/20261128T195446_156934_W1/trace_20261128_195454.json",
+      "rounds": 8,
+      "calls": 15,
+      "error_steps": [],
+      "exact_duplicate_candidates": [],
+      "tools": {
+        "list_tables": 1,
+        "describe_table": 3,
+        "run_sql": 11
+      },
+      "database_sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+      "source_sha256": {
+        "agent.py": "af2e65a72e8c377032e66f4b126c3fe8ded7f497541587c42f38ef31ffe25c03",
+        "config.py": "e1ebfc7266495c57090e0f9f86b0c9184e207a1e94a5415c38823a69b32f4e1e",
+        "main.py": "f2c4d01249dff0c58acd2dbc4cdbcca43187500e9f0880cec134be05211b4b9f",
+        "tools.py": "c62e99f423e15c9748d7269d91f9ad97e04ceaf9ebb44e055addf530b788c4d9",
+        "trace.py": "049e6c8cc50f28c4cf96231050090ce3040300fc2ea8f94ad206cbd6e3142d8d",
+        "prompts/system_prompt.md": "e3463a2977a201a388998e01bb04739c56e9f6c0f4421d99496091680f47e96c",
+        "evaluation/cases.json": "a1ece3c5bd537becc762edd4434f3451e4cf995521342782d051af4fdeda40dc"
+      },
+      "settings": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0.1,
+        "max_rounds": 15
+      },
+      "seconds": 108.141
+    }
+  ],
+  "matched_pairs": [
+    {
+      "case_id": "E0",
+      "same_database": true,
+      "same_settings": true,
+      "changed_sources": [
+        "prompts/system_prompt.md"
+      ]
+    },
+    {
+      "case_id": "E1",
+      "same_database": true,
+      "same_settings": true,
+      "changed_sources": [
+        "prompts/system_prompt.md"
+      ]
+    },
+    {
+      "case_id": "E2",
+      "same_database": true,
+      "same_settings": true,
+      "changed_sources": [
+        "prompts/system_prompt.md"
+      ]
+    },
+    {
+      "case_id": "F1",
+      "same_database": true,
+      "same_settings": true,
+      "changed_sources": [
+        "prompts/system_prompt.md"
+      ]
+    },
+    {
+      "case_id": "W0",
+      "same_database": true,
+      "same_settings": true,
+      "changed_sources": [
+        "prompts/system_prompt.md"
+      ]
+    },
+    {
+      "case_id": "W1",
+      "same_database": true,
+      "same_settings": true,
+      "changed_sources": [
+        "prompts/system_prompt.md"
+      ]
+    }
+  ]
+}

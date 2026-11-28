@@ -61,6 +61,10 @@ def load_system_prompt(user_goal: str = "") -> str:
 
 
 def run_exploration(task_hint: str | None = None, user_goal: str = "") -> None:
+    if (user_goal or "").strip():
+        from goal import run_goal
+        return run_goal(user_goal.strip(), task_hint)
+
     api_key = config.require_api_key()
     client = OpenAI(api_key=api_key, base_url=config.BASE_URL)
     tracer = Tracer()

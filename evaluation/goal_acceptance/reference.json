@@ -1,0 +1,257 @@
+{
+  "executed_at": "2026-11-28T21:03:59.872662+08:00",
+  "queries": {
+    "G2": {
+      "sql": "SELECT carrier, COUNT(arr_delay) AS valid_flights, AVG(arr_delay) AS mean_delay_minutes FROM flights GROUP BY carrier ORDER BY carrier",
+      "rows": [
+        {
+          "carrier": "9E",
+          "valid_flights": 109,
+          "mean_delay_minutes": 3.623853211009174
+        },
+        {
+          "carrier": "AA",
+          "valid_flights": 174,
+          "mean_delay_minutes": -1.9482758620689655
+        },
+        {
+          "carrier": "AS",
+          "valid_flights": 5,
+          "mean_delay_minutes": 2.2
+        },
+        {
+          "carrier": "B6",
+          "valid_flights": 327,
+          "mean_delay_minutes": 10.446483180428135
+        },
+        {
+          "carrier": "DL",
+          "valid_flights": 288,
+          "mean_delay_minutes": -0.3576388888888889
+        },
+        {
+          "carrier": "EV",
+          "valid_flights": 291,
+          "mean_delay_minutes": 17.63573883161512
+        },
+        {
+          "carrier": "F9",
+          "valid_flights": 3,
+          "mean_delay_minutes": -7.0
+        },
+        {
+          "carrier": "FL",
+          "valid_flights": 27,
+          "mean_delay_minutes": 14.962962962962964
+        },
+        {
+          "carrier": "HA",
+          "valid_flights": 2,
+          "mean_delay_minutes": -43.5
+        },
+        {
+          "carrier": "MQ",
+          "valid_flights": 152,
+          "mean_delay_minutes": 12.953947368421053
+        },
+        {
+          "carrier": "UA",
+          "valid_flights": 348,
+          "mean_delay_minutes": 1.9741379310344827
+        },
+        {
+          "carrier": "US",
+          "valid_flights": 106,
+          "mean_delay_minutes": 2.169811320754717
+        },
+        {
+          "carrier": "VX",
+          "valid_flights": 24,
+          "mean_delay_minutes": 8.916666666666666
+        },
+        {
+          "carrier": "WN",
+          "valid_flights": 72,
+          "mean_delay_minutes": 4.152777777777778
+        },
+        {
+          "carrier": "YV",
+          "valid_flights": 7,
+          "mean_delay_minutes": 20.0
+        }
+      ]
+    },
+    "G3": {
+      "sql": "SELECT station, COUNT(*) AS total_records, COUNT(prcp) AS observed_rainfall_records, 100.0 * COUNT(prcp)/COUNT(*) AS coverage_pct FROM daily GROUP BY station ORDER BY station",
+      "rows": [
+        {
+          "station": "10384",
+          "total_records": 730,
+          "observed_rainfall_records": 730,
+          "coverage_pct": 100.0
+        },
+        {
+          "station": "27612",
+          "total_records": 730,
+          "observed_rainfall_records": 730,
+          "coverage_pct": 100.0
+        },
+        {
+          "station": "43003",
+          "total_records": 730,
+          "observed_rainfall_records": 247,
+          "coverage_pct": 33.83561643835616
+        },
+        {
+          "station": "47662",
+          "total_records": 730,
+          "observed_rainfall_records": 727,
+          "coverage_pct": 99.58904109589041
+        },
+        {
+          "station": "62366",
+          "total_records": 728,
+          "observed_rainfall_records": 0,
+          "coverage_pct": 0.0
+        },
+        {
+          "station": "63740",
+          "total_records": 725,
+          "observed_rainfall_records": 185,
+          "coverage_pct": 25.517241379310345
+        },
+        {
+          "station": "86910",
+          "total_records": 586,
+          "observed_rainfall_records": 0,
+          "coverage_pct": 0.0
+        },
+        {
+          "station": "87582",
+          "total_records": 730,
+          "observed_rainfall_records": 288,
+          "coverage_pct": 39.45205479452055
+        },
+        {
+          "station": "94768",
+          "total_records": 730,
+          "observed_rainfall_records": 730,
+          "coverage_pct": 100.0
+        },
+        {
+          "station": "EGLC0",
+          "total_records": 716,
+          "observed_rainfall_records": 0,
+          "coverage_pct": 0.0
+        },
+        {
+          "station": "KHHR0",
+          "total_records": 730,
+          "observed_rainfall_records": 599,
+          "coverage_pct": 82.05479452054794
+        },
+        {
+          "station": "KJRB0",
+          "total_records": 651,
+          "observed_rainfall_records": 1,
+          "coverage_pct": 0.15360983102918588
+        }
+      ]
+    }
+  },
+  "databases": {
+    "weather.duckdb": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+    "flights.duckdb": "f7480016ff2f5bc2b42c4bc79f74978ab71f8b7711ef166a35b91857555ee63b"
+  },
+  "matched_pairs": [
+    {
+      "case_id": "G1",
+      "same_input": true,
+      "same_database": true,
+      "same_settings": true,
+      "source_changes": [
+        "agent.py",
+        "trace.py",
+        "goal.py",
+        "prompts/goal_prompt.md"
+      ]
+    },
+    {
+      "case_id": "G2",
+      "same_input": true,
+      "same_database": true,
+      "same_settings": true,
+      "source_changes": [
+        "agent.py",
+        "trace.py",
+        "goal.py",
+        "prompts/goal_prompt.md"
+      ]
+    },
+    {
+      "case_id": "G3",
+      "same_input": true,
+      "same_database": true,
+      "same_settings": true,
+      "source_changes": [
+        "agent.py",
+        "trace.py",
+        "goal.py",
+        "prompts/goal_prompt.md"
+      ]
+    }
+  ],
+  "zero_is_observed": {
+    "sql": "SELECT station, COUNT(*) FILTER(WHERE prcp=0) AS zero_rainfall_observations FROM daily GROUP BY station ORDER BY station",
+    "rows": [
+      {
+        "station": "10384",
+        "zero_rainfall_observations": 411
+      },
+      {
+        "station": "27612",
+        "zero_rainfall_observations": 341
+      },
+      {
+        "station": "43003",
+        "zero_rainfall_observations": 46
+      },
+      {
+        "station": "47662",
+        "zero_rainfall_observations": 509
+      },
+      {
+        "station": "62366",
+        "zero_rainfall_observations": 0
+      },
+      {
+        "station": "63740",
+        "zero_rainfall_observations": 55
+      },
+      {
+        "station": "86910",
+        "zero_rainfall_observations": 0
+      },
+      {
+        "station": "87582",
+        "zero_rainfall_observations": 135
+      },
+      {
+        "station": "94768",
+        "zero_rainfall_observations": 481
+      },
+      {
+        "station": "EGLC0",
+        "zero_rainfall_observations": 0
+      },
+      {
+        "station": "KHHR0",
+        "zero_rainfall_observations": 585
+      },
+      {
+        "station": "KJRB0",
+        "zero_rainfall_observations": 0
+      }
+    ]
+  }
+}

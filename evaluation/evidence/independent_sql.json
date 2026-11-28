@@ -1,0 +1,1475 @@
+{
+  "executed_at": "2026-11-28T19:57:19.684744+08:00",
+  "kind": "independent SQL; not live agent evaluation",
+  "duckdb": "2.0.1",
+  "databases": {
+    "flights.duckdb": {
+      "sha256": "f7480016ff2f5bc2b42c4bc79f74978ab71f8b7711ef166a35b91857555ee63b",
+      "tables": {
+        "airlines": {
+          "rows": 16,
+          "schema": [
+            [
+              "carrier",
+              "VARCHAR"
+            ],
+            [
+              "name",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "airports": {
+          "rows": 1458,
+          "schema": [
+            [
+              "faa",
+              "VARCHAR"
+            ],
+            [
+              "name",
+              "VARCHAR"
+            ],
+            [
+              "lat",
+              "DOUBLE"
+            ],
+            [
+              "lon",
+              "DOUBLE"
+            ],
+            [
+              "alt",
+              "BIGINT"
+            ],
+            [
+              "tz",
+              "BIGINT"
+            ],
+            [
+              "dst",
+              "VARCHAR"
+            ],
+            [
+              "tzone",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "flights": {
+          "rows": 2000,
+          "schema": [
+            [
+              "year",
+              "BIGINT"
+            ],
+            [
+              "month",
+              "BIGINT"
+            ],
+            [
+              "day",
+              "BIGINT"
+            ],
+            [
+              "dep_time",
+              "DOUBLE"
+            ],
+            [
+              "sched_dep_time",
+              "BIGINT"
+            ],
+            [
+              "dep_delay",
+              "DOUBLE"
+            ],
+            [
+              "arr_time",
+              "DOUBLE"
+            ],
+            [
+              "sched_arr_time",
+              "BIGINT"
+            ],
+            [
+              "arr_delay",
+              "DOUBLE"
+            ],
+            [
+              "carrier",
+              "VARCHAR"
+            ],
+            [
+              "flight",
+              "BIGINT"
+            ],
+            [
+              "tailnum",
+              "VARCHAR"
+            ],
+            [
+              "origin",
+              "VARCHAR"
+            ],
+            [
+              "dest",
+              "VARCHAR"
+            ],
+            [
+              "air_time",
+              "DOUBLE"
+            ],
+            [
+              "distance",
+              "BIGINT"
+            ],
+            [
+              "hour",
+              "BIGINT"
+            ],
+            [
+              "minute",
+              "BIGINT"
+            ],
+            [
+              "time_hour",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "planes": {
+          "rows": 1117,
+          "schema": [
+            [
+              "tailnum",
+              "VARCHAR"
+            ],
+            [
+              "year",
+              "DOUBLE"
+            ],
+            [
+              "type",
+              "VARCHAR"
+            ],
+            [
+              "manufacturer",
+              "VARCHAR"
+            ],
+            [
+              "model",
+              "VARCHAR"
+            ],
+            [
+              "engines",
+              "BIGINT"
+            ],
+            [
+              "seats",
+              "BIGINT"
+            ],
+            [
+              "speed",
+              "DOUBLE"
+            ],
+            [
+              "engine",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "weather": {
+          "rows": 26115,
+          "schema": [
+            [
+              "origin",
+              "VARCHAR"
+            ],
+            [
+              "year",
+              "BIGINT"
+            ],
+            [
+              "month",
+              "BIGINT"
+            ],
+            [
+              "day",
+              "BIGINT"
+            ],
+            [
+              "hour",
+              "BIGINT"
+            ],
+            [
+              "temp",
+              "DOUBLE"
+            ],
+            [
+              "dewp",
+              "DOUBLE"
+            ],
+            [
+              "humid",
+              "DOUBLE"
+            ],
+            [
+              "wind_dir",
+              "DOUBLE"
+            ],
+            [
+              "wind_speed",
+              "DOUBLE"
+            ],
+            [
+              "wind_gust",
+              "DOUBLE"
+            ],
+            [
+              "precip",
+              "DOUBLE"
+            ],
+            [
+              "pressure",
+              "DOUBLE"
+            ],
+            [
+              "visib",
+              "DOUBLE"
+            ],
+            [
+              "time_hour",
+              "VARCHAR"
+            ]
+          ]
+        }
+      }
+    },
+    "olist.duckdb": {
+      "sha256": "0e0e9a7d51b4de61e05af1106a8a05b1310a417e7600f54fd602bc3cac7d51ef",
+      "tables": {
+        "category_translation": {
+          "rows": 71,
+          "schema": [
+            [
+              "product_category_name",
+              "VARCHAR"
+            ],
+            [
+              "product_category_name_english",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "customers": {
+          "rows": 1000,
+          "schema": [
+            [
+              "customer_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_unique_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_zip_code_prefix",
+              "BIGINT"
+            ],
+            [
+              "customer_city",
+              "VARCHAR"
+            ],
+            [
+              "customer_state",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "geolocation": {
+          "rows": 1000163,
+          "schema": [
+            [
+              "geolocation_zip_code_prefix",
+              "BIGINT"
+            ],
+            [
+              "geolocation_lat",
+              "DOUBLE"
+            ],
+            [
+              "geolocation_lng",
+              "DOUBLE"
+            ],
+            [
+              "geolocation_city",
+              "VARCHAR"
+            ],
+            [
+              "geolocation_state",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "order_items": {
+          "rows": 1121,
+          "schema": [
+            [
+              "order_id",
+              "VARCHAR"
+            ],
+            [
+              "order_item_id",
+              "BIGINT"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "seller_id",
+              "VARCHAR"
+            ],
+            [
+              "shipping_limit_date",
+              "VARCHAR"
+            ],
+            [
+              "price",
+              "DOUBLE"
+            ],
+            [
+              "freight_value",
+              "DOUBLE"
+            ]
+          ]
+        },
+        "order_payments": {
+          "rows": 1036,
+          "schema": [
+            [
+              "order_id",
+              "VARCHAR"
+            ],
+            [
+              "payment_sequential",
+              "BIGINT"
+            ],
+            [
+              "payment_type",
+              "VARCHAR"
+            ],
+            [
+              "payment_installments",
+              "BIGINT"
+            ],
+            [
+              "payment_value",
+              "DOUBLE"
+            ]
+          ]
+        },
+        "order_reviews": {
+          "rows": 996,
+          "schema": [
+            [
+              "review_id",
+              "VARCHAR"
+            ],
+            [
+              "order_id",
+              "VARCHAR"
+            ],
+            [
+              "review_score",
+              "BIGINT"
+            ],
+            [
+              "review_comment_title",
+              "VARCHAR"
+            ],
+            [
+              "review_comment_message",
+              "VARCHAR"
+            ],
+            [
+              "review_creation_date",
+              "VARCHAR"
+            ],
+            [
+              "review_answer_timestamp",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "orders": {
+          "rows": 1000,
+          "schema": [
+            [
+              "order_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_id",
+              "VARCHAR"
+            ],
+            [
+              "order_status",
+              "VARCHAR"
+            ],
+            [
+              "order_purchase_timestamp",
+              "VARCHAR"
+            ],
+            [
+              "order_approved_at",
+              "VARCHAR"
+            ],
+            [
+              "order_delivered_carrier_date",
+              "VARCHAR"
+            ],
+            [
+              "order_delivered_customer_date",
+              "VARCHAR"
+            ],
+            [
+              "order_estimated_delivery_date",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "products": {
+          "rows": 923,
+          "schema": [
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "product_category_name",
+              "VARCHAR"
+            ],
+            [
+              "product_name_lenght",
+              "DOUBLE"
+            ],
+            [
+              "product_description_lenght",
+              "DOUBLE"
+            ],
+            [
+              "product_photos_qty",
+              "DOUBLE"
+            ],
+            [
+              "product_weight_g",
+              "DOUBLE"
+            ],
+            [
+              "product_length_cm",
+              "DOUBLE"
+            ],
+            [
+              "product_height_cm",
+              "DOUBLE"
+            ],
+            [
+              "product_width_cm",
+              "DOUBLE"
+            ]
+          ]
+        },
+        "sellers": {
+          "rows": 512,
+          "schema": [
+            [
+              "seller_id",
+              "VARCHAR"
+            ],
+            [
+              "seller_zip_code_prefix",
+              "BIGINT"
+            ],
+            [
+              "seller_city",
+              "VARCHAR"
+            ],
+            [
+              "seller_state",
+              "VARCHAR"
+            ]
+          ]
+        }
+      }
+    },
+    "weather.duckdb": {
+      "sha256": "33ef252f43f7a267c478d316ba372f92757605132fe6ea2876aa8f1aa6bb5176",
+      "tables": {
+        "daily": {
+          "rows": 8516,
+          "schema": [
+            [
+              "station",
+              "VARCHAR"
+            ],
+            [
+              "time",
+              "TIMESTAMP_NS"
+            ],
+            [
+              "tavg",
+              "DOUBLE"
+            ],
+            [
+              "tmin",
+              "DOUBLE"
+            ],
+            [
+              "tmax",
+              "DOUBLE"
+            ],
+            [
+              "prcp",
+              "DOUBLE"
+            ],
+            [
+              "snow",
+              "DOUBLE"
+            ],
+            [
+              "wdir",
+              "DOUBLE"
+            ],
+            [
+              "wspd",
+              "DOUBLE"
+            ],
+            [
+              "wpgt",
+              "DOUBLE"
+            ],
+            [
+              "pres",
+              "DOUBLE"
+            ],
+            [
+              "tsun",
+              "DOUBLE"
+            ]
+          ]
+        },
+        "monthly": {
+          "rows": 211,
+          "schema": [
+            [
+              "station",
+              "VARCHAR"
+            ],
+            [
+              "time",
+              "TIMESTAMP_NS"
+            ],
+            [
+              "tavg",
+              "DOUBLE"
+            ],
+            [
+              "tmin",
+              "DOUBLE"
+            ],
+            [
+              "tmax",
+              "DOUBLE"
+            ],
+            [
+              "prcp",
+              "DOUBLE"
+            ],
+            [
+              "wspd",
+              "DOUBLE"
+            ],
+            [
+              "pres",
+              "DOUBLE"
+            ],
+            [
+              "tsun",
+              "DOUBLE"
+            ]
+          ]
+        },
+        "stations": {
+          "rows": 12,
+          "schema": [
+            [
+              "station",
+              "VARCHAR"
+            ],
+            [
+              "city",
+              "VARCHAR"
+            ],
+            [
+              "name",
+              "VARCHAR"
+            ],
+            [
+              "country",
+              "VARCHAR"
+            ],
+            [
+              "region",
+              "VARCHAR"
+            ],
+            [
+              "latitude",
+              "DOUBLE"
+            ],
+            [
+              "longitude",
+              "DOUBLE"
+            ],
+            [
+              "elevation",
+              "DOUBLE"
+            ],
+            [
+              "timezone",
+              "VARCHAR"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "checks": {
+    "flight_carriers": {
+      "database": "flights.duckdb",
+      "sql": "SELECT carrier, count(*) AS n_rows, count(arr_delay) AS n_arrivals,\n               avg(arr_delay) AS mean_arr_delay_min,\n               count(*) FILTER(WHERE arr_delay > 15) AS n_late_gt15,\n               100.0 * count(*) FILTER(WHERE arr_delay > 15) / count(*) AS late_pct_all_rows,\n               100.0 * count(*) FILTER(WHERE arr_delay > 15) / count(arr_delay) AS late_pct_observed_arrivals\n        FROM flights GROUP BY 1 ORDER BY mean_arr_delay_min DESC",
+      "rows": [
+        {
+          "carrier": "YV",
+          "n_rows": 7,
+          "n_arrivals": 7,
+          "mean_arr_delay_min": 20.0,
+          "n_late_gt15": 2,
+          "late_pct_all_rows": 28.571428571428573,
+          "late_pct_observed_arrivals": 28.571428571428573
+        },
+        {
+          "carrier": "EV",
+          "n_rows": 309,
+          "n_arrivals": 291,
+          "mean_arr_delay_min": 17.63573883161512,
+          "n_late_gt15": 100,
+          "late_pct_all_rows": 32.362459546925564,
+          "late_pct_observed_arrivals": 34.36426116838488
+        },
+        {
+          "carrier": "FL",
+          "n_rows": 27,
+          "n_arrivals": 27,
+          "mean_arr_delay_min": 14.962962962962964,
+          "n_late_gt15": 7,
+          "late_pct_all_rows": 25.925925925925927,
+          "late_pct_observed_arrivals": 25.925925925925927
+        },
+        {
+          "carrier": "MQ",
+          "n_rows": 168,
+          "n_arrivals": 152,
+          "mean_arr_delay_min": 12.953947368421053,
+          "n_late_gt15": 45,
+          "late_pct_all_rows": 26.785714285714285,
+          "late_pct_observed_arrivals": 29.605263157894736
+        },
+        {
+          "carrier": "B6",
+          "n_rows": 330,
+          "n_arrivals": 327,
+          "mean_arr_delay_min": 10.446483180428135,
+          "n_late_gt15": 76,
+          "late_pct_all_rows": 23.03030303030303,
+          "late_pct_observed_arrivals": 23.24159021406728
+        },
+        {
+          "carrier": "VX",
+          "n_rows": 24,
+          "n_arrivals": 24,
+          "mean_arr_delay_min": 8.916666666666666,
+          "n_late_gt15": 3,
+          "late_pct_all_rows": 12.5,
+          "late_pct_observed_arrivals": 12.5
+        },
+        {
+          "carrier": "WN",
+          "n_rows": 73,
+          "n_arrivals": 72,
+          "mean_arr_delay_min": 4.152777777777778,
+          "n_late_gt15": 18,
+          "late_pct_all_rows": 24.65753424657534,
+          "late_pct_observed_arrivals": 25.0
+        },
+        {
+          "carrier": "9E",
+          "n_rows": 120,
+          "n_arrivals": 109,
+          "mean_arr_delay_min": 3.623853211009174,
+          "n_late_gt15": 23,
+          "late_pct_all_rows": 19.166666666666668,
+          "late_pct_observed_arrivals": 21.10091743119266
+        },
+        {
+          "carrier": "AS",
+          "n_rows": 5,
+          "n_arrivals": 5,
+          "mean_arr_delay_min": 2.2,
+          "n_late_gt15": 1,
+          "late_pct_all_rows": 20.0,
+          "late_pct_observed_arrivals": 20.0
+        },
+        {
+          "carrier": "US",
+          "n_rows": 110,
+          "n_arrivals": 106,
+          "mean_arr_delay_min": 2.169811320754717,
+          "n_late_gt15": 18,
+          "late_pct_all_rows": 16.363636363636363,
+          "late_pct_observed_arrivals": 16.9811320754717
+        },
+        {
+          "carrier": "UA",
+          "n_rows": 352,
+          "n_arrivals": 348,
+          "mean_arr_delay_min": 1.9741379310344827,
+          "n_late_gt15": 72,
+          "late_pct_all_rows": 20.454545454545453,
+          "late_pct_observed_arrivals": 20.689655172413794
+        },
+        {
+          "carrier": "DL",
+          "n_rows": 291,
+          "n_arrivals": 288,
+          "mean_arr_delay_min": -0.3576388888888889,
+          "n_late_gt15": 36,
+          "late_pct_all_rows": 12.371134020618557,
+          "late_pct_observed_arrivals": 12.5
+        },
+        {
+          "carrier": "AA",
+          "n_rows": 179,
+          "n_arrivals": 174,
+          "mean_arr_delay_min": -1.9482758620689655,
+          "n_late_gt15": 33,
+          "late_pct_all_rows": 18.435754189944134,
+          "late_pct_observed_arrivals": 18.96551724137931
+        },
+        {
+          "carrier": "F9",
+          "n_rows": 3,
+          "n_arrivals": 3,
+          "mean_arr_delay_min": -7.0,
+          "n_late_gt15": 0,
+          "late_pct_all_rows": 0.0,
+          "late_pct_observed_arrivals": 0.0
+        },
+        {
+          "carrier": "HA",
+          "n_rows": 2,
+          "n_arrivals": 2,
+          "mean_arr_delay_min": -43.5,
+          "n_late_gt15": 0,
+          "late_pct_all_rows": 0.0,
+          "late_pct_observed_arrivals": 0.0
+        }
+      ]
+    },
+    "flight_origins": {
+      "database": "flights.duckdb",
+      "sql": "SELECT origin, count(*) AS n_rows, count(arr_delay) AS n_arrivals,\n               avg(arr_delay) AS mean_arr_delay_min\n        FROM flights GROUP BY 1 ORDER BY 1",
+      "rows": [
+        {
+          "origin": "EWR",
+          "n_rows": 719,
+          "n_arrivals": 697,
+          "mean_arr_delay_min": 6.717360114777619
+        },
+        {
+          "origin": "JFK",
+          "n_rows": 650,
+          "n_arrivals": 633,
+          "mean_arr_delay_min": 5.789889415481833
+        },
+        {
+          "origin": "LGA",
+          "n_rows": 631,
+          "n_arrivals": 605,
+          "mean_arr_delay_min": 6.6115702479338845
+        }
+      ]
+    },
+    "flight_months": {
+      "database": "flights.duckdb",
+      "sql": "SELECT month, count(*) AS n_rows, count(arr_delay) AS n_arrivals,\n               avg(arr_delay) AS mean_arr_delay_min\n        FROM flights GROUP BY 1 ORDER BY 1",
+      "rows": [
+        {
+          "month": 1,
+          "n_rows": 164,
+          "n_arrivals": 158,
+          "mean_arr_delay_min": 5.1455696202531644
+        },
+        {
+          "month": 2,
+          "n_rows": 160,
+          "n_arrivals": 146,
+          "mean_arr_delay_min": 2.780821917808219
+        },
+        {
+          "month": 3,
+          "n_rows": 181,
+          "n_arrivals": 173,
+          "mean_arr_delay_min": -1.0578034682080926
+        },
+        {
+          "month": 4,
+          "n_rows": 186,
+          "n_arrivals": 175,
+          "mean_arr_delay_min": 10.0
+        },
+        {
+          "month": 5,
+          "n_rows": 146,
+          "n_arrivals": 142,
+          "mean_arr_delay_min": 5.471830985915493
+        },
+        {
+          "month": 6,
+          "n_rows": 164,
+          "n_arrivals": 161,
+          "mean_arr_delay_min": 26.801242236024844
+        },
+        {
+          "month": 7,
+          "n_rows": 156,
+          "n_arrivals": 154,
+          "mean_arr_delay_min": 17.714285714285715
+        },
+        {
+          "month": 8,
+          "n_rows": 152,
+          "n_arrivals": 149,
+          "mean_arr_delay_min": 6.0134228187919465
+        },
+        {
+          "month": 9,
+          "n_rows": 173,
+          "n_arrivals": 171,
+          "mean_arr_delay_min": -1.713450292397661
+        },
+        {
+          "month": 10,
+          "n_rows": 175,
+          "n_arrivals": 174,
+          "mean_arr_delay_min": -0.040229885057471264
+        },
+        {
+          "month": 11,
+          "n_rows": 172,
+          "n_arrivals": 170,
+          "mean_arr_delay_min": -0.7235294117647059
+        },
+        {
+          "month": 12,
+          "n_rows": 171,
+          "n_arrivals": 162,
+          "mean_arr_delay_min": 7.827160493827161
+        }
+      ]
+    },
+    "olist_repeat": {
+      "database": "olist.duckdb",
+      "sql": "WITH per_customer AS (\n            SELECT c.customer_unique_id, count(DISTINCT o.order_id) AS n_orders\n            FROM orders o JOIN customers c USING(customer_id)\n            GROUP BY c.customer_unique_id\n        ) SELECT count(*) AS sample_customers, sum(n_orders) AS sample_orders,\n                 count(*) FILTER(WHERE n_orders > 1) AS repeat_customers,\n                 100.0 * count(*) FILTER(WHERE n_orders > 1) / count(*) AS sample_repeat_pct\n          FROM per_customer",
+      "rows": [
+        {
+          "sample_customers": 999,
+          "sample_orders": 1000,
+          "repeat_customers": 1,
+          "sample_repeat_pct": 0.1001001001001001
+        }
+      ]
+    },
+    "olist_payment_reconciliation": {
+      "database": "olist.duckdb",
+      "sql": "WITH pay AS (SELECT order_id, sum(payment_value) AS payment FROM order_payments GROUP BY 1),\n             item AS (SELECT order_id, sum(price+freight_value) AS charge FROM order_items GROUP BY 1)\n        SELECT count(*) AS n_orders,\n               count(*) FILTER(WHERE payment IS NOT NULL AND charge IS NOT NULL) AS n_comparable,\n               count(*) FILTER(WHERE charge IS NULL) AS n_missing_item_total,\n               count(*) FILTER(WHERE abs(payment-charge) <= 0.02) AS n_confirmed_matches,\n               count(*) FILTER(WHERE abs(payment-charge) > 0.02) AS n_mismatches\n        FROM orders LEFT JOIN pay USING(order_id) LEFT JOIN item USING(order_id)",
+      "rows": [
+        {
+          "n_orders": 1000,
+          "n_comparable": 991,
+          "n_missing_item_total": 9,
+          "n_confirmed_matches": 989,
+          "n_mismatches": 2
+        }
+      ]
+    },
+    "olist_late_reviews": {
+      "database": "olist.duckdb",
+      "sql": "WITH per_order_review AS (\n            SELECT order_id, avg(review_score) AS score FROM order_reviews GROUP BY order_id\n        ) SELECT o.order_delivered_customer_date > o.order_estimated_delivery_date AS late,\n                 count(*) AS n_orders, count(r.score) AS n_scored_orders,\n                 avg(r.score) AS mean_score,\n                 avg(date_diff('hour', CAST(o.order_purchase_timestamp AS TIMESTAMP),\n                     CAST(o.order_delivered_customer_date AS TIMESTAMP)) / 24.0) AS mean_delivery_days\n          FROM orders o LEFT JOIN per_order_review r USING(order_id)\n          WHERE o.order_delivered_customer_date IS NOT NULL\n            AND o.order_estimated_delivery_date IS NOT NULL\n          GROUP BY 1 ORDER BY 1",
+      "rows": [
+        {
+          "late": false,
+          "n_orders": 904,
+          "n_scored_orders": 900,
+          "mean_score": 4.272777777777778,
+          "mean_delivery_days": 11.060886799410032
+        },
+        {
+          "late": true,
+          "n_orders": 65,
+          "n_scored_orders": 62,
+          "mean_score": 2.5161290322580645,
+          "mean_delivery_days": 31.689743589743586
+        }
+      ]
+    },
+    "olist_late_reviews_calendar_day": {
+      "database": "olist.duckdb",
+      "sql": "WITH per_order_review AS (\n            SELECT order_id, avg(review_score) AS score FROM order_reviews GROUP BY order_id\n        ) SELECT CAST(o.order_delivered_customer_date AS DATE) >\n                 CAST(o.order_estimated_delivery_date AS DATE) AS late_calendar_day,\n                 count(*) AS n_orders, count(r.score) AS n_scored_orders,\n                 avg(r.score) AS mean_score\n          FROM orders o LEFT JOIN per_order_review r USING(order_id)\n          WHERE o.order_status='delivered'\n            AND o.order_delivered_customer_date IS NOT NULL\n            AND o.order_estimated_delivery_date IS NOT NULL\n          GROUP BY 1 ORDER BY 1",
+      "rows": [
+        {
+          "late_calendar_day": false,
+          "n_orders": 909,
+          "n_scored_orders": 905,
+          "mean_score": 4.272375690607735
+        },
+        {
+          "late_calendar_day": true,
+          "n_orders": 60,
+          "n_scored_orders": 57,
+          "mean_score": 2.3684210526315788
+        }
+      ]
+    },
+    "weather_season_year_month": {
+      "database": "weather.duckdb",
+      "sql": "WITH ym AS (\n            SELECT s.city, year(d.time) AS yr, month(d.time) AS mon,\n                   count(d.prcp) AS n_precip, sum(d.prcp) AS total_mm\n            FROM daily d JOIN stations s USING(station)\n            WHERE s.city IN ('Tokyo','Berlin','Sydney') GROUP BY 1,2,3\n        ) SELECT city, count(*) AS n_year_months,\n                 avg(total_mm) FILTER(WHERE mon IN (12,1,2)) AS djf_mean_year_month_mm,\n                 avg(total_mm) FILTER(WHERE mon IN (6,7,8)) AS jja_mean_year_month_mm\n          FROM ym WHERE n_precip >= 20 GROUP BY 1 ORDER BY 1",
+      "rows": [
+        {
+          "city": "Berlin",
+          "n_year_months": 24,
+          "djf_mean_year_month_mm": 39.083333333333336,
+          "jja_mean_year_month_mm": 82.9
+        },
+        {
+          "city": "Sydney",
+          "n_year_months": 24,
+          "djf_mean_year_month_mm": 91.06666666666666,
+          "jja_mean_year_month_mm": 67.83333333333333
+        },
+        {
+          "city": "Tokyo",
+          "n_year_months": 24,
+          "djf_mean_year_month_mm": 28.05,
+          "jja_mean_year_month_mm": 111.96666666666665
+        }
+      ]
+    },
+    "weather_mumbai_denominator": {
+      "database": "weather.duckdb",
+      "sql": "SELECT count(*) AS n_calendar_rows, count(prcp) AS n_observed_precipitation,\n               sum(prcp) AS observed_total_mm, avg(prcp) AS observed_day_mean_mm,\n               sum(prcp) / count(*) AS observed_total_per_calendar_row_mm,\n               100.0 * count(prcp) / count(*) AS observed_pct\n        FROM daily WHERE station='43003'",
+      "rows": [
+        {
+          "n_calendar_rows": 730,
+          "n_observed_precipitation": 247,
+          "observed_total_mm": 5213.800000000001,
+          "observed_day_mean_mm": 21.108502024291504,
+          "observed_total_per_calendar_row_mm": 7.1421917808219195,
+          "observed_pct": 33.83561643835616
+        }
+      ]
+    },
+    "weather_coverage": {
+      "database": "weather.duckdb",
+      "sql": "SELECT s.city, count(*) AS n_days, count(d.tavg) AS n_temperature,\n               count(d.prcp) AS n_precipitation, count(d.tsun) AS n_sunshine,\n               count(d.wpgt) AS n_peak_gust, count(d.pres) AS n_pressure\n        FROM daily d JOIN stations s USING(station) GROUP BY 1 ORDER BY 1",
+      "rows": [
+        {
+          "city": "Berlin",
+          "n_days": 730,
+          "n_temperature": 730,
+          "n_precipitation": 730,
+          "n_sunshine": 730,
+          "n_peak_gust": 723,
+          "n_pressure": 721
+        },
+        {
+          "city": "Buenos Aires",
+          "n_days": 730,
+          "n_temperature": 730,
+          "n_precipitation": 288,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 616
+        },
+        {
+          "city": "Cairo",
+          "n_days": 728,
+          "n_temperature": 728,
+          "n_precipitation": 0,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 699
+        },
+        {
+          "city": "London",
+          "n_days": 716,
+          "n_temperature": 716,
+          "n_precipitation": 0,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 0
+        },
+        {
+          "city": "Los Angeles",
+          "n_days": 730,
+          "n_temperature": 728,
+          "n_precipitation": 599,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 685
+        },
+        {
+          "city": "Moscow",
+          "n_days": 730,
+          "n_temperature": 324,
+          "n_precipitation": 730,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 0
+        },
+        {
+          "city": "Mumbai",
+          "n_days": 730,
+          "n_temperature": 730,
+          "n_precipitation": 247,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 666
+        },
+        {
+          "city": "Nairobi",
+          "n_days": 725,
+          "n_temperature": 725,
+          "n_precipitation": 185,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 164
+        },
+        {
+          "city": "New York",
+          "n_days": 651,
+          "n_temperature": 651,
+          "n_precipitation": 1,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 349
+        },
+        {
+          "city": "Sao Paulo",
+          "n_days": 586,
+          "n_temperature": 586,
+          "n_precipitation": 0,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 586
+        },
+        {
+          "city": "Sydney",
+          "n_days": 730,
+          "n_temperature": 164,
+          "n_precipitation": 730,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 164
+        },
+        {
+          "city": "Tokyo",
+          "n_days": 730,
+          "n_temperature": 730,
+          "n_precipitation": 727,
+          "n_sunshine": 0,
+          "n_peak_gust": 0,
+          "n_pressure": 713
+        }
+      ]
+    },
+    "weather_extreme_rain": {
+      "database": "weather.duckdb",
+      "sql": "SELECT s.city, count(*) AS n_over_100mm, max(d.prcp) AS max_mm\n        FROM daily d JOIN stations s USING(station)\n        WHERE d.prcp > 100 GROUP BY 1 ORDER BY 1",
+      "rows": [
+        {
+          "city": "Berlin",
+          "n_over_100mm": 1,
+          "max_mm": 112.8
+        },
+        {
+          "city": "Buenos Aires",
+          "n_over_100mm": 2,
+          "max_mm": 112.0
+        },
+        {
+          "city": "Mumbai",
+          "n_over_100mm": 12,
+          "max_mm": 331.0
+        },
+        {
+          "city": "Sydney",
+          "n_over_100mm": 1,
+          "max_mm": 105.6
+        }
+      ]
+    },
+    "weather_season_missing": {
+      "database": "weather.duckdb",
+      "sql": "SELECT s.city, year(d.time) AS yr, month(d.time) AS mon,\n               count(*) AS n_days, count(d.tavg) AS n_temperature\n        FROM daily d JOIN stations s USING(station)\n        WHERE s.city IN ('Moscow','Sydney') GROUP BY 1,2,3 ORDER BY 1,2,3",
+      "rows": [
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 1,
+          "n_days": 31,
+          "n_temperature": 31
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 2,
+          "n_days": 28,
+          "n_temperature": 28
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 3,
+          "n_days": 31,
+          "n_temperature": 31
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 4,
+          "n_days": 30,
+          "n_temperature": 2
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 5,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 6,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 7,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 8,
+          "n_days": 31,
+          "n_temperature": 6
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 9,
+          "n_days": 30,
+          "n_temperature": 2
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 10,
+          "n_days": 31,
+          "n_temperature": 1
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 11,
+          "n_days": 30,
+          "n_temperature": 30
+        },
+        {
+          "city": "Moscow",
+          "yr": 2017,
+          "mon": 12,
+          "n_days": 31,
+          "n_temperature": 31
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 1,
+          "n_days": 31,
+          "n_temperature": 31
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 2,
+          "n_days": 28,
+          "n_temperature": 28
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 3,
+          "n_days": 31,
+          "n_temperature": 31
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 4,
+          "n_days": 30,
+          "n_temperature": 1
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 5,
+          "n_days": 31,
+          "n_temperature": 7
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 6,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 7,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 8,
+          "n_days": 31,
+          "n_temperature": 2
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 9,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 10,
+          "n_days": 31,
+          "n_temperature": 1
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 11,
+          "n_days": 30,
+          "n_temperature": 30
+        },
+        {
+          "city": "Moscow",
+          "yr": 2018,
+          "mon": 12,
+          "n_days": 31,
+          "n_temperature": 31
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 1,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 2,
+          "n_days": 28,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 3,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 4,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 5,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 6,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 7,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 8,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 9,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 10,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 11,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2017,
+          "mon": 12,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 1,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 2,
+          "n_days": 28,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 3,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 4,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 5,
+          "n_days": 31,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 6,
+          "n_days": 30,
+          "n_temperature": 0
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 7,
+          "n_days": 31,
+          "n_temperature": 11
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 8,
+          "n_days": 31,
+          "n_temperature": 31
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 9,
+          "n_days": 30,
+          "n_temperature": 30
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 10,
+          "n_days": 31,
+          "n_temperature": 31
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 11,
+          "n_days": 30,
+          "n_temperature": 30
+        },
+        {
+          "city": "Sydney",
+          "yr": 2018,
+          "mon": 12,
+          "n_days": 31,
+          "n_temperature": 31
+        }
+      ]
+    }
+  }
+}

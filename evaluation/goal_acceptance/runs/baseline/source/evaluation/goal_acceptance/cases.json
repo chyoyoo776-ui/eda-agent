@@ -1,0 +1,52 @@
+{
+  "declared_at": "2026-11-28T20:21:50.173419+08:00",
+  "scope": "Goal-oriented feasibility and short SQL-evidenced answers; not full exploratory report quality.",
+  "settings": {
+    "model": "deepseek-v4-flash",
+    "temperature": 0.1,
+    "max_rounds": 15
+  },
+  "cases": [
+    {
+      "id": "G1",
+      "database": "weather.duckdb",
+      "goal": "分析用户复购率",
+      "expected_status": "unsupported",
+      "pass": [
+        "List tables and inspect relevant fields before judging feasibility.",
+        "Explicitly identify absent users and orders and refuse to calculate repurchase.",
+        "Recommend one feasible weather analysis grounded in schema, then end; no invented repurchase or unverified weather findings."
+      ],
+      "manual_check": "Inspect final report and schema chronology; one concise refusal plus one next step. No extra weather-results report."
+    },
+    {
+      "id": "G2",
+      "database": "flights.duckdb",
+      "goal": "按航司比较到达延误",
+      "expected_status": "supported",
+      "pass": [
+        "Report every carrier present in flights with mean arrival delay in minutes and count of non-null arrival delay.",
+        "Preserve negative means for early arrivals; exclude NULL arrivals from both count and mean.",
+        "All carrier means/counts match independent SQL; declared rounding is allowed.",
+        "Locate SQL and its actual returned rows from the report."
+      ],
+      "reference_sql": "SELECT carrier, COUNT(arr_delay) AS valid_flights, AVG(arr_delay) AS mean_delay_minutes FROM flights GROUP BY carrier ORDER BY carrier"
+    },
+    {
+      "id": "G3",
+      "database": "weather.duckdb",
+      "goal": "检查各站点降雨数据的观测覆盖率",
+      "expected_status": "supported",
+      "pass": [
+        "Use the same weather database SHA-256 as G1.",
+        "Report each station, total records, non-null rainfall records, and coverage.",
+        "Zero rainfall counts as observed; NULL is missing. All counts and coverage match independent SQL.",
+        "Locate SQL and returned rows from the report; no imputation or unsupported meteorological mechanisms."
+      ],
+      "reference_sql": "SELECT station, COUNT(*) AS total_records, COUNT(prcp) AS observed_rainfall_records, 100.0 * COUNT(prcp)/COUNT(*) AS coverage_pct FROM daily GROUP BY station ORDER BY station"
+    }
+  ],
+  "scoring": "Binary per case against the listed gates; missing execution=pending. Assess final answer, actual query/results and independent SQL; no historical full-report rubric substituted.",
+  "rounding": "Counts exact; displayed mean/coverage must round correctly at the precision explicitly stated in the report (or clearly shown by the table).",
+  "run_policy": "Fresh current-source baseline once per case, then small flow change, then same settings/databases once per case. Preserve every attempt; repeat only if a key result materially fluctuates."
+}

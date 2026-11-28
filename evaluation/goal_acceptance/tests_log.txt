@@ -1,0 +1,16 @@
+
+[结束] 目标已完成，按结构化结果结束，共 1 轮。
+
+[结束] 停止原因：模型主动结束探索，共用 0 轮工具调用。
+
+test_completion_stops_remaining_calls_and_uses_no_extra_model_turn (test_goal.GoalTests.test_completion_stops_remaining_calls_and_uses_no_extra_model_turn) ... ok
+test_empty_goal_retains_existing_free_loop (test_goal.GoalTests.test_empty_goal_retains_existing_free_loop) ... ok
+test_nonempty_goal_routes_to_new_flow (test_goal.GoalTests.test_nonempty_goal_routes_to_new_flow) ... ok
+test_preserves_returned_negative_and_zero_values_and_query_reference (test_goal.GoalTests.test_preserves_returned_negative_and_zero_values_and_query_reference) ... ok
+test_rejects_missing_or_invalid_or_truncated_evidence (test_goal.GoalTests.test_rejects_missing_or_invalid_or_truncated_evidence) ... ok
+test_unsupported_requires_schema_and_gap_and_one_next_step (test_goal.GoalTests.test_unsupported_requires_schema_and_gap_and_one_next_step) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
